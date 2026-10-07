@@ -5,6 +5,7 @@ extends Resource
 @export var description: String = "Description of this card goes here"
 @export var image: Texture2D = null
 
-# ToDo: Add card play logic here
-func Play():
-	print("Played card: %s!" % [name])
+# Returns if the card was successfully played or not
+func Play(user: User) -> bool:
+	print("%s played card: %s!" % [user.name, name])
+	return true
