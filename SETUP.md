@@ -53,12 +53,12 @@ git checkout yourname
 
 Open Godot 4.7.2.
 
-Select **Import** from the project menu in Godot and choose the [project.godot](project.godot) file in the cloned gwent-heroes folder you just made.
+Select **Import** from the project menu in Godot and choose the [game/project.godot](game/project.godot) file inside the game folder in the cloned gwent-heroes folder you just made.
 
 Alternatively, if godot is installed on your PATH environment variable, then you can open the project directly from the command line:
 
 ```bash
-godot --editor project.godot
+godot --editor game/project.godot
 ```
 
 ## 4. Development
