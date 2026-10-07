@@ -38,7 +38,7 @@ All changes/merges to main must be submitted through a Github [Pull Request](htt
 This project uses Godot 4.7.2 (latest version at the time of development).
 
 1. Contributors should only use the specified Godot version.
-2. Do not modify the [project.godot](project.godot) file without permission from the repository owner.
+2. Do not modify the [project.godot](game/project.godot) file without permission from the repository owner.
 3. Do not commit Godot binary compliation, temporary, or executable files.
 4. Do not change the repository's [.gitignore](.gitignore) file without a majority of the contributors accepting the change.
 5. Follow the Godot folder structure for the project (don't add assets to outside folders)
