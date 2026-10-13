@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://uncmfgybn36i"]
 
-[ext_resource type="Script" uid="uid://blv2ldy5pwrqg" path="res://scripts/ExitApp.gd" id="1_0ykhv"]
+[ext_resource type="Script" uid="uid://blv2ldy5pwrqg" path="res://scripts/menus/MainMenu.gd" id="1_0ykhv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_yqorp"]
 
 [node name="Control" type="Control" unique_id=1828978690]
@@ -64,4 +64,5 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "EXIT"
 
-[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="exit"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="selectDeck"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="exitGame"]

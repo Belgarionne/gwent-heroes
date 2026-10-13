@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://d0u5rofaqvvrd"]
+
+[ext_resource type="Script" uid="uid://duin8agxu4kdg" path="res://scripts/menus/DeckSelectMenu.gd" id="1_4qqrg"]
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_slp7w"]
+[ext_resource type="PackedScene" uid="uid://b4bqd7o7qyw8q" path="res://scenes/Card.tscn" id="2_u04p6"]
+
+[node name="DeckSelection" type="Control" unique_id=1480373134]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4qqrg")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1104109011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_slp7w")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="DeckList" type="VBoxContainer" parent="." unique_id=1145400807]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.2
+anchor_bottom = 0.95
+
+[node name="Deck1" type="Button" parent="DeckList" unique_id=1056845409]
+layout_mode = 2
+text = "Deck 1"
+
+[node name="Deck2" type="Button" parent="DeckList" unique_id=930883207]
+layout_mode = 2
+text = "Deck 2"
+
+[node name="Deck3" type="Button" parent="DeckList" unique_id=1258160084]
+layout_mode = 2
+text = "Deck 3"
+
+[node name="Deck4" type="Button" parent="DeckList" unique_id=1436633112]
+layout_mode = 2
+text = "Deck 4"
+
+[node name="Deck5" type="Button" parent="DeckList" unique_id=978468052]
+layout_mode = 2
+text = "Deck 5"
+
+[node name="Deck6" type="Button" parent="DeckList" unique_id=1373153575]
+layout_mode = 2
+text = "Deck 6"
+
+[node name="CardGrid" type="GridContainer" parent="." unique_id=1290721602]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.05
+anchor_right = 0.75
+anchor_bottom = 0.95
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="Card1" parent="CardGrid" unique_id=1592218737 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card2" parent="CardGrid" unique_id=1949579898 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card3" parent="CardGrid" unique_id=1387772669 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card4" parent="CardGrid" unique_id=119662988 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card5" parent="CardGrid" unique_id=51002494 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card6" parent="CardGrid" unique_id=1009556289 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card7" parent="CardGrid" unique_id=1108195283 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card8" parent="CardGrid" unique_id=1849976264 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card9" parent="CardGrid" unique_id=1449041210 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card10" parent="CardGrid" unique_id=2020913939 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card11" parent="CardGrid" unique_id=1116326710 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card12" parent="CardGrid" unique_id=1830229365 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card13" parent="CardGrid" unique_id=1279791699 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card14" parent="CardGrid" unique_id=456773474 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card15" parent="CardGrid" unique_id=143556790 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card16" parent="CardGrid" unique_id=2099618399 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card17" parent="CardGrid" unique_id=912275568 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card18" parent="CardGrid" unique_id=503052014 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card19" parent="CardGrid" unique_id=297919570 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card20" parent="CardGrid" unique_id=904032021 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card21" parent="CardGrid" unique_id=1187297616 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card22" parent="CardGrid" unique_id=1060115638 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card23" parent="CardGrid" unique_id=1920892744 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card24" parent="CardGrid" unique_id=48052985 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card25" parent="CardGrid" unique_id=237971329 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card26" parent="CardGrid" unique_id=1099401503 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card27" parent="CardGrid" unique_id=2020671716 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card28" parent="CardGrid" unique_id=822968521 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card29" parent="CardGrid" unique_id=1691983414 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="Card30" parent="CardGrid" unique_id=1613910983 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="SelectedCard" type="MarginContainer" parent="." unique_id=972151061]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.76
+anchor_top = 0.05
+anchor_right = 0.98
+anchor_bottom = 0.5
+
+[node name="Card" parent="SelectedCard" unique_id=376083637 instance=ExtResource("2_u04p6")]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="." unique_id=1824048358]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.9
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 0
+grow_vertical = 0
+text = "Continue To Match"
+
+[connection signal="pressed" from="PlayButton" to="." method="playMatch"]

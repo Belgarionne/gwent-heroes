@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://b4bqd7o7qyw8q"]
+
+[ext_resource type="Script" uid="uid://c5k1s28fwu0ru" path="res://scripts/LabelResize.gd" id="1_yiag5"]
+
+[node name="Card" type="Control" unique_id=1592218737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=239954969]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 0.667
+
+[node name="CardDetails" type="Control" parent="AspectRatioContainer" unique_id=1165019478]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="AspectRatioContainer/CardDetails" unique_id=1304630234]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="NameContainer" type="MarginContainer" parent="AspectRatioContainer/CardDetails" unique_id=1724484451]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.85
+anchor_right = 0.98
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="AspectRatioContainer/CardDetails/NameContainer" unique_id=1316571607]
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "Test Card Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+clip_text = true
+text_overrun_behavior = 1
+script = ExtResource("1_yiag5")
+maxFontSize = 1000
+minFontSize = 8
+
+[node name="StrengthContainer" type="MarginContainer" parent="AspectRatioContainer/CardDetails" unique_id=735729907]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.16
+anchor_bottom = 0.1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="AspectRatioContainer/CardDetails/StrengthContainer" unique_id=2089416309]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+clip_text = true
+text_overrun_behavior = 1
+script = ExtResource("1_yiag5")
+maxFontSize = 1000
+minFontSize = 8
+
+[node name="TypeContainer" type="MarginContainer" parent="AspectRatioContainer/CardDetails" unique_id=1853557279]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55
+anchor_right = 0.98
+anchor_bottom = 0.1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="AspectRatioContainer/CardDetails/TypeContainer" unique_id=1064837375]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Weather"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+clip_text = true
+text_overrun_behavior = 1
+script = ExtResource("1_yiag5")
+maxFontSize = 1000
+minFontSize = 8
