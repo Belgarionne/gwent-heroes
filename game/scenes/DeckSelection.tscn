@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://d0u5rofaqvvrd"]
 
-[ext_resource type="Script" uid="uid://duin8agxu4kdg" path="res://scripts/menus/DeckSelectMenu.gd" id="1_4qqrg"]
+[ext_resource type="Script" uid="uid://diq6b08isbifs" path="res://scripts/controllers/DeckSelectController.gd" id="1_4qqrg"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_slp7w"]
-[ext_resource type="PackedScene" uid="uid://b4bqd7o7qyw8q" path="res://scenes/Card.tscn" id="2_u04p6"]
+[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/gameplay/Deck.gd" id="2_hafo7"]
+[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/CardView.tscn" id="2_u04p6"]
+[ext_resource type="Resource" uid="uid://bc4c7h4q2pgta" path="res://resources/TestDeck.tres" id="3_44hdl"]
+[ext_resource type="Resource" uid="uid://cvke3rywdgdko" path="res://resources/TestDeck2.tres" id="4_44hdl"]
 
-[node name="DeckSelection" type="Control" unique_id=1480373134]
+[node name="Controller" type="Control" unique_id=1480373134]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qqrg")
+decks = Array[ExtResource("2_hafo7")]([ExtResource("3_44hdl"), ExtResource("4_44hdl")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=1104109011]
 layout_mode = 1
@@ -24,159 +28,199 @@ texture = ExtResource("1_slp7w")
 expand_mode = 2
 stretch_mode = 6
 
-[node name="DeckList" type="VBoxContainer" parent="." unique_id=1145400807]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1318664802]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.2
-anchor_bottom = 0.95
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Deck1" type="Button" parent="DeckList" unique_id=1056845409]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1050090132]
 layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="DeckContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1360690146]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/DeckContainer" unique_id=396854014]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/DeckContainer/MarginContainer" unique_id=492191908]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/DeckContainer/MarginContainer/VBoxContainer" unique_id=1542195533]
+layout_mode = 2
+text = "Decks"
+horizontal_alignment = 1
+
+[node name="DeckList" type="ItemList" parent="MarginContainer/HBoxContainer/DeckContainer/MarginContainer/VBoxContainer" unique_id=1385635296]
+unique_name_in_owner = true
+layout_mode = 2
+auto_height = true
+item_count = 2
+item_0/text = "Deck 1"
+item_1/text = "Deck 2"
+
+[node name="CardsContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1977853557]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/CardsContainer" unique_id=678834041]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer" unique_id=946278491]
+layout_mode = 2
+
+[node name="DeckName" type="Label" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer" unique_id=1254485787]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Deck 1"
+horizontal_alignment = 1
 
-[node name="Deck2" type="Button" parent="DeckList" unique_id=930883207]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer" unique_id=1370789761]
 layout_mode = 2
-text = "Deck 2"
+size_flags_vertical = 3
 
-[node name="Deck3" type="Button" parent="DeckList" unique_id=1258160084]
+[node name="CardGrid" type="GridContainer" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=79699326]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Deck 3"
-
-[node name="Deck4" type="Button" parent="DeckList" unique_id=1436633112]
-layout_mode = 2
-text = "Deck 4"
-
-[node name="Deck5" type="Button" parent="DeckList" unique_id=978468052]
-layout_mode = 2
-text = "Deck 5"
-
-[node name="Deck6" type="Button" parent="DeckList" unique_id=1373153575]
-layout_mode = 2
-text = "Deck 6"
-
-[node name="CardGrid" type="GridContainer" parent="." unique_id=1290721602]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.25
-anchor_top = 0.05
-anchor_right = 0.75
-anchor_bottom = 0.95
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 10
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 columns = 6
 
-[node name="Card1" parent="CardGrid" unique_id=1592218737 instance=ExtResource("2_u04p6")]
+[node name="CardView" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1702425717 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card2" parent="CardGrid" unique_id=1949579898 instance=ExtResource("2_u04p6")]
+[node name="CardView2" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=322791025 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card3" parent="CardGrid" unique_id=1387772669 instance=ExtResource("2_u04p6")]
+[node name="CardView3" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1602806505 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card4" parent="CardGrid" unique_id=119662988 instance=ExtResource("2_u04p6")]
+[node name="CardView4" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1145072548 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card5" parent="CardGrid" unique_id=51002494 instance=ExtResource("2_u04p6")]
+[node name="CardView5" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=860370124 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card6" parent="CardGrid" unique_id=1009556289 instance=ExtResource("2_u04p6")]
+[node name="CardView6" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=2001950703 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card7" parent="CardGrid" unique_id=1108195283 instance=ExtResource("2_u04p6")]
+[node name="CardView7" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=565997795 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card8" parent="CardGrid" unique_id=1849976264 instance=ExtResource("2_u04p6")]
+[node name="CardView8" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1359634083 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card9" parent="CardGrid" unique_id=1449041210 instance=ExtResource("2_u04p6")]
+[node name="CardView9" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1848098801 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card10" parent="CardGrid" unique_id=2020913939 instance=ExtResource("2_u04p6")]
+[node name="CardView10" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1803387241 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card11" parent="CardGrid" unique_id=1116326710 instance=ExtResource("2_u04p6")]
+[node name="CardView11" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1581891370 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card12" parent="CardGrid" unique_id=1830229365 instance=ExtResource("2_u04p6")]
+[node name="CardView12" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=286430435 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card13" parent="CardGrid" unique_id=1279791699 instance=ExtResource("2_u04p6")]
+[node name="CardView13" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1421484929 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card14" parent="CardGrid" unique_id=456773474 instance=ExtResource("2_u04p6")]
+[node name="CardView14" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=997959516 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card15" parent="CardGrid" unique_id=143556790 instance=ExtResource("2_u04p6")]
+[node name="CardView15" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1805695635 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card16" parent="CardGrid" unique_id=2099618399 instance=ExtResource("2_u04p6")]
+[node name="CardView16" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1961340834 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card17" parent="CardGrid" unique_id=912275568 instance=ExtResource("2_u04p6")]
+[node name="CardView17" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1720349816 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card18" parent="CardGrid" unique_id=503052014 instance=ExtResource("2_u04p6")]
+[node name="CardView18" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1920533501 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card19" parent="CardGrid" unique_id=297919570 instance=ExtResource("2_u04p6")]
+[node name="CardView19" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=272157930 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card20" parent="CardGrid" unique_id=904032021 instance=ExtResource("2_u04p6")]
+[node name="CardView20" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1129989927 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card21" parent="CardGrid" unique_id=1187297616 instance=ExtResource("2_u04p6")]
+[node name="CardView21" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=161939545 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card22" parent="CardGrid" unique_id=1060115638 instance=ExtResource("2_u04p6")]
+[node name="CardView22" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=269136469 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card23" parent="CardGrid" unique_id=1920892744 instance=ExtResource("2_u04p6")]
+[node name="CardView23" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=761537432 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card24" parent="CardGrid" unique_id=48052985 instance=ExtResource("2_u04p6")]
+[node name="CardView24" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1650586092 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card25" parent="CardGrid" unique_id=237971329 instance=ExtResource("2_u04p6")]
+[node name="CardView25" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=718850483 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card26" parent="CardGrid" unique_id=1099401503 instance=ExtResource("2_u04p6")]
+[node name="CardView26" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1823940135 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card27" parent="CardGrid" unique_id=2020671716 instance=ExtResource("2_u04p6")]
+[node name="CardView27" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1229746237 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card28" parent="CardGrid" unique_id=822968521 instance=ExtResource("2_u04p6")]
+[node name="CardView28" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1405888872 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card29" parent="CardGrid" unique_id=1691983414 instance=ExtResource("2_u04p6")]
+[node name="CardView29" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=403638422 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="Card30" parent="CardGrid" unique_id=1613910983 instance=ExtResource("2_u04p6")]
+[node name="CardView30" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1020454213 instance=ExtResource("2_u04p6")]
 layout_mode = 2
 
-[node name="SelectedCard" type="MarginContainer" parent="." unique_id=972151061]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.76
-anchor_top = 0.05
-anchor_right = 0.98
-anchor_bottom = 0.5
+[node name="RightPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=810225395]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Card" parent="SelectedCard" unique_id=376083637 instance=ExtResource("2_u04p6")]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightPanel" unique_id=88022226]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer" unique_id=1555139934]
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="." unique_id=1824048358]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.8
-anchor_top = 0.9
-anchor_right = 0.95
-anchor_bottom = 0.95
-grow_horizontal = 0
-grow_vertical = 0
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=6202174]
+layout_mode = 2
+
+[node name="SelectedCard" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/CenterContainer" unique_id=6245951 instance=ExtResource("2_u04p6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 286)
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=2028740733]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=668266445]
+layout_mode = 2
 text = "Continue To Match"
 
-[connection signal="pressed" from="PlayButton" to="." method="playMatch"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayButton" to="." method="playMatch"]

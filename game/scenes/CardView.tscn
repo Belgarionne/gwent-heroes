@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cy7it7vua2ma6"]
+
+[ext_resource type="Script" uid="uid://c5sy02qdmasc4" path="res://scripts/gameplay/CardView.gd" id="1_8lhvk"]
+
+[sub_resource type="Gradient" id="Gradient_b168g"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wy775"]
+gradient = SubResource("Gradient_b168g")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s6lei"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a8kd5"]
+noise = SubResource("FastNoiseLite_s6lei")
+
+[node name="CardView" type="Control" unique_id=129351331]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1210.0
+offset_bottom = -620.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_8lhvk")
+
+[node name="Background" type="TextureRect" parent="." unique_id=850249610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_wy775")
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="." unique_id=1698813766]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.18
+anchor_right = 0.9
+anchor_bottom = 0.74
+texture = SubResource("NoiseTexture2D_a8kd5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="." unique_id=22574087]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.84
+anchor_right = 0.92
+anchor_bottom = 0.96
+theme_override_font_sizes/font_size = 8
+text = "Name"
+horizontal_alignment = 1
+
+[node name="StrengthLabel" type="Label" parent="." unique_id=64273909]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.04
+anchor_right = 0.3
+anchor_bottom = 0.16
+theme_override_font_sizes/font_size = 8
+text = "99"
+vertical_alignment = 1
+
+[node name="TypeLabel" type="Label" parent="." unique_id=1370750446]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.04
+anchor_right = 0.9
+anchor_bottom = 0.16
+theme_override_font_sizes/font_size = 8
+text = "Weather"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[connection signal="resized" from="." to="." method="updateFonts"]
