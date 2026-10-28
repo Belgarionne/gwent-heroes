@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dhmj4er1g67rc"]
+
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
+
+[node name="Match" type="Control" unique_id=279543502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=127557614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_x51o3")
+expand_mode = 2
+stretch_mode = 6
