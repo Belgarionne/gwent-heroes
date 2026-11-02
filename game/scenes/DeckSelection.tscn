@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d0u5rofaqvvrd"]
 
-[ext_resource type="Script" uid="uid://diq6b08isbifs" path="res://scripts/controllers/DeckSelectController.gd" id="1_4qqrg"]
+[ext_resource type="Script" uid="uid://diq6b08isbifs" path="res://scripts/controllers/DeckSelect.gd" id="1_4qqrg"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_slp7w"]
-[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/gameplay/Deck.gd" id="2_hafo7"]
+[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/gameplay/DeckData.gd" id="2_hafo7"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/CardView.tscn" id="2_u04p6"]
 [ext_resource type="Resource" uid="uid://bc4c7h4q2pgta" path="res://resources/TestDeck.tres" id="3_44hdl"]
 [ext_resource type="Resource" uid="uid://cvke3rywdgdko" path="res://resources/TestDeck2.tres" id="4_44hdl"]

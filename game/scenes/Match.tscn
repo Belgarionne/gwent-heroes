@@ -1,14 +1,28 @@
 [gd_scene format=3 uid="uid://dhmj4er1g67rc"]
 
+[ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
+[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/CardView.tscn" id="2_1w71u"]
 
-[node name="Match" type="Control" unique_id=279543502]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a8kd5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wy775"]
+noise = SubResource("FastNoiseLite_a8kd5")
+
+[sub_resource type="Gradient" id="Gradient_1w71u"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wy775"]
+gradient = SubResource("Gradient_1w71u")
+fill_to = Vector2(1, 1)
+
+[node name="Controller" type="Control" unique_id=279543502]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_d2rnv")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=127557614]
 layout_mode = 1
@@ -20,3 +34,201 @@ grow_vertical = 2
 texture = ExtResource("1_x51o3")
 expand_mode = 2
 stretch_mode = 6
+
+[node name="Board" type="MarginContainer" parent="." unique_id=1902064230]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Board" unique_id=134876718]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="LeftPanel" type="PanelContainer" parent="Board/HBoxContainer" unique_id=795518859]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Board/HBoxContainer/LeftPanel" unique_id=1951536419]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer" unique_id=1925124579]
+layout_mode = 2
+
+[node name="AIDetails" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=2020551277]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails" unique_id=927350080]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_wy775")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoundCounter" type="HBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails" unique_id=2038283853]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails/RoundCounter" unique_id=1754771862]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_wy775")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails/RoundCounter" unique_id=531744881]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_wy775")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1716214776]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerDetails" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1591195333]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="RoundCounter" type="HBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails" unique_id=768767103]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails/RoundCounter" unique_id=1139591072]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_wy775")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Portrait" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails" unique_id=400607008]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = SubResource("NoiseTexture2D_wy775")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterPanel" type="VBoxContainer" parent="Board/HBoxContainer" unique_id=1040531815]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+theme_override_constants/separation = 32
+
+[node name="AIBattlefield" type="MarginContainer" parent="Board/HBoxContainer/CenterPanel" unique_id=801935977]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield" unique_id=1538066332]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1822132943]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MiddleRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1055554587]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FrontRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1629807579]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerBattlefield" type="MarginContainer" parent="Board/HBoxContainer/CenterPanel" unique_id=2047648964]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield" unique_id=642564974]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FrontRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=970032347]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MiddleRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1219401501]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=826305176]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightPanel" type="PanelContainer" parent="Board/HBoxContainer" unique_id=128104800]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Board/HBoxContainer/RightPanel" unique_id=1037119899]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PlayerHand" type="HBoxContainer" parent="." unique_id=726090715]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -70.0
+offset_right = 400.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CardView" parent="PlayerHand" unique_id=1656369051 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView2" parent="PlayerHand" unique_id=754844313 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView3" parent="PlayerHand" unique_id=1665085265 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView4" parent="PlayerHand" unique_id=1363263649 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView5" parent="PlayerHand" unique_id=29288165 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView6" parent="PlayerHand" unique_id=473219881 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView7" parent="PlayerHand" unique_id=1659127302 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView8" parent="PlayerHand" unique_id=2118203576 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView9" parent="PlayerHand" unique_id=719834012 instance=ExtResource("2_1w71u")]
+layout_mode = 2
+
+[node name="CardView10" parent="PlayerHand" unique_id=2119348814 instance=ExtResource("2_1w71u")]
+layout_mode = 2

@@ -1,7 +1,7 @@
 class_name CardView
 extends Control
 
-@export var card: Card:
+@export var card: CardData:
 	get: return card
 	set(value):
 		card = value
@@ -50,14 +50,11 @@ func updateDetails():
 	
 	nameLbl.text = card.name
 	
-	if (card is UnitCard):
+	if (card.type == CardData.Type.UNIT):
 		strLbl.visible = true
-		strLbl.text = str((card as UnitCard).strength)
+		strLbl.text = str(card.strength)
 		typeLbl.text = "Unit"
-	elif (card is SpecialCard):
-		strLbl.visible = false
-		typeLbl.text = "Special"
-	elif (card is WeatherCard):
+	elif (card.type == CardData.Type.WEATHER):
 		strLbl.visible = false
 		typeLbl.text = "Weather"
 	else:

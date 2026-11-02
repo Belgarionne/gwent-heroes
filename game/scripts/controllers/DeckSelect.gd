@@ -1,6 +1,6 @@
 extends Control
 
-@export var decks: Array[Deck]
+@export var decks: Array[DeckData]
 
 @onready var deckList: ItemList = %DeckList
 @onready var cardGrid: GridContainer = %CardGrid
@@ -31,10 +31,10 @@ func _ready() -> void:
 	selectCard(decks[0].cards[0])
 	
 
-func selectCard(card: Card):
+func selectCard(card: CardData):
 	selectedCard.card = card
 
-func selectDeck(deck: Deck) -> void:
+func selectDeck(deck: DeckData) -> void:
 	if !is_node_ready(): return
 	
 	Globals.playerDeck = deck

@@ -1,4 +1,4 @@
-class_name User
+class_name PlayerState
 extends RefCounted
 
 @export var name: String = "User"
