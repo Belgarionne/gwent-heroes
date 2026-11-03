@@ -1,21 +1,28 @@
 @tool
 class_name CardView extends Control
 
+signal clicked(card: CardData)
+
 @export var card: CardData:
 	get: return card
 	set(value):
 		card = value
-		if is_node_ready(): updateDetails()
+		updateDetails()
 
 @onready var nameLbl: Label = %NameLabel
 @onready var strLbl: Label = %StrengthLabel
 @onready var typeLbl: Label = %TypeLabel
+@onready var art: TextureRect = %Art
 
 var nameFontRatio: float;
 var strFontRatio: float;
 var typeFontRatio: float;
 
 var initialHeight: float = 150.0;
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		clicked.emit(card)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -51,6 +58,7 @@ func updateDetails():
 		visible = true
 	
 	nameLbl.text = card.name
+	art.texture = card.image
 	
 	if (card.type == CardData.Type.UNIT):
 		strLbl.visible = true

@@ -30,6 +30,7 @@ texture = SubResource("GradientTexture1D_wy775")
 expand_mode = 1
 
 [node name="Art" type="TextureRect" parent="." unique_id=1698813766]
+unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -64,7 +65,7 @@ anchor_left = 0.1
 anchor_top = 0.04
 anchor_right = 0.3
 anchor_bottom = 0.16
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 10
 text = "99"
 vertical_alignment = 1
 
@@ -76,7 +77,7 @@ anchor_left = 0.3
 anchor_top = 0.04
 anchor_right = 0.9
 anchor_bottom = 0.16
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 10
 text = "Weather"
 horizontal_alignment = 2
 vertical_alignment = 1
