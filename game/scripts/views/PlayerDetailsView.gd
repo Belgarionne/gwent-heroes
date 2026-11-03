@@ -10,19 +10,27 @@ extends Control
 	get: return label
 	set(value):
 		label = value
-		if is_node_ready(): nameLbl.text = value
+		updateName()
 
 @export var strength: int = 0:
 	get: return strength
 	set(value):
 		strength = value
-		if is_node_ready(): strengthLbl.text = str(value)
+		updateStrength()
 
 @export var wins: int = 0:
 	get: return wins
 	set(value):
 		wins = value
 		if is_node_ready(): updateWins(value)
+
+func updateName() -> void:
+	if not is_node_ready(): await ready
+	nameLbl.text = label
+
+func updateStrength() -> void:
+	if not is_node_ready(): await ready
+	strengthLbl.text = str(strength)
 
 func updateWins(count: int) -> void:
 	var i: int = 0

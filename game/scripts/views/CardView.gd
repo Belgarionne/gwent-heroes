@@ -1,5 +1,5 @@
-class_name CardView
-extends Control
+@tool
+class_name CardView extends Control
 
 @export var card: CardData:
 	get: return card
@@ -29,7 +29,7 @@ func _ready() -> void:
 	updateFonts()
 
 func updateFonts():
-	if !is_node_ready(): return
+	if not is_node_ready(): await ready
 	
 	var height = size.y
 	if height <= 0: return
@@ -42,7 +42,7 @@ func setFontSize(label: Label, fontSize: float):
 	label.add_theme_font_size_override("font_size", max(1, roundi(fontSize)))
 
 func updateDetails():
-	if !is_node_ready(): return
+	if not is_node_ready(): await ready
 	
 	if card == null:
 		visible = false

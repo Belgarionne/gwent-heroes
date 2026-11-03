@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbwl05b6woocq"]
 
 [ext_resource type="PackedScene" uid="uid://bcqeth77f1vv1" path="res://scenes/views/JewelView.tscn" id="1_6dbqn"]
-[ext_resource type="Script" uid="uid://prn1asv8im84" path="res://scripts/gameplay/PlayerDetailsView.gd" id="1_twgso"]
+[ext_resource type="Script" uid="uid://prn1asv8im84" path="res://scripts/views/PlayerDetailsView.gd" id="1_twgso"]
 
 [node name="PlayerDetails" type="PanelContainer" unique_id=1447806641]
 custom_minimum_size = Vector2(0, 128)

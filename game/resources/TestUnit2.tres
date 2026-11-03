@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://due8ahbamsfck"]
+
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_ikuty"]
+[ext_resource type="Texture2D" uid="uid://qdeedsisfq42" path="res://art/red-round-jewel.png" id="1_wv554"]
+
+[resource]
+script = ExtResource("1_ikuty")
+name = "TestUnit2"
+image = ExtResource("1_wv554")
+strength = 5
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

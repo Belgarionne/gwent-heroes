@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="DeckData" format=3 uid="uid://bc4c7h4q2pgta"]
 
-[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/gameplay/CardData.gd" id="1_7wka2"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_7wka2"]
 [ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="2_1wccj"]
-[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/gameplay/DeckData.gd" id="2_unliv"]
+[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/models/DeckData.gd" id="2_unliv"]
 [ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/TestWeather.tres" id="3_1wccj"]
 
 [resource]

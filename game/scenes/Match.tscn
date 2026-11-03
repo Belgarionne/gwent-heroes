@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="2_1w71u"]
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
+[ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="5_qn3w3"]
+[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="6_qn3w3"]
+[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/TestUnit2.tres" id="7_bt7kc"]
 
 [sub_resource type="Gradient" id="Gradient_d2rnv"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -51,9 +55,9 @@ size_flags_horizontal = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="Board/HBoxContainer/LeftPanel" unique_id=1951536419]
 layout_mode = 2
-theme_override_constants/margin_left = 16
+theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer" unique_id=1953162522]
@@ -94,18 +98,22 @@ theme_override_constants/margin_top = 128
 [node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield" unique_id=1538066332]
 layout_mode = 2
 theme_override_constants/separation = 8
+alignment = 2
 
-[node name="BackRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1822132943]
+[node name="BattleRowView" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=118687514 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
+units = Array[ExtResource("5_qn3w3")]([ExtResource("7_bt7kc"), ExtResource("6_qn3w3")])
 
-[node name="MiddleRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1055554587]
+[node name="BattleRowView2" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1803808156 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
+units = Array[ExtResource("5_qn3w3")]([])
 
-[node name="FrontRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1629807579]
+[node name="BattleRowView3" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=704208422 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
+units = Array[ExtResource("5_qn3w3")]([])
 
 [node name="Line2D" type="Line2D" parent="Board/HBoxContainer/CenterPanel" unique_id=1389660808]
 points = PackedVector2Array(-16, 508, 597.5, 508, 1211, 508)
@@ -123,17 +131,19 @@ theme_override_constants/margin_bottom = 128
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="FrontRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=970032347]
+[node name="BattleRowView" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=803647463 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
 
-[node name="MiddleRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1219401501]
+[node name="BattleRowView2" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1732827960 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
+units = Array[ExtResource("5_qn3w3")]([])
 
-[node name="BackRow" type="PanelContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=826305176]
+[node name="BattleRowView3" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1712244858 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-size_flags_vertical = 3
+totalStrength = 0
+units = Array[ExtResource("5_qn3w3")]([])
 
 [node name="RightPanel" type="PanelContainer" parent="Board/HBoxContainer" unique_id=128104800]
 layout_mode = 2
@@ -149,11 +159,11 @@ theme_override_constants/margin_bottom = 16
 [node name="PlayerHand" type="HBoxContainer" parent="." unique_id=726090715]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.975
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.98
 offset_left = -561.0
 offset_top = -150.0
 offset_right = 561.0

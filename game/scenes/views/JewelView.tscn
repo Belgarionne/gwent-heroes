@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcqeth77f1vv1"]
 
 [ext_resource type="Texture2D" uid="uid://gu47ys1wtg8t" path="res://art/red-round-jewel-indent.png" id="1_5kne8"]
-[ext_resource type="Script" uid="uid://cmaaex1yerahj" path="res://scripts/gameplay/JewelView.gd" id="1_xyhve"]
+[ext_resource type="Script" uid="uid://cmaaex1yerahj" path="res://scripts/views/JewelView.gd" id="1_xyhve"]
 [ext_resource type="Texture2D" uid="uid://qdeedsisfq42" path="res://art/red-round-jewel.png" id="2_0pygu"]
 
 [node name="JewelView" type="Control" unique_id=335742343]
