@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bcqeth77f1vv1"]
+
+[ext_resource type="Texture2D" uid="uid://gu47ys1wtg8t" path="res://art/red-round-jewel-indent.png" id="1_5kne8"]
+[ext_resource type="Script" uid="uid://cmaaex1yerahj" path="res://scripts/gameplay/JewelView.gd" id="1_xyhve"]
+[ext_resource type="Texture2D" uid="uid://qdeedsisfq42" path="res://art/red-round-jewel.png" id="2_0pygu"]
+
+[node name="JewelView" type="Control" unique_id=335742343]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 32.0
+offset_bottom = 32.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_xyhve")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1090367244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5kne8")
+expand_mode = 1
+
+[node name="Fill" type="TextureRect" parent="." unique_id=120639790]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_0pygu")
+expand_mode = 1
+stretch_mode = 6

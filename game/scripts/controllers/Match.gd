@@ -1,7 +1,10 @@
 extends Control
 
 @onready var playerHand = %PlayerHand
-@onready var cardView: PackedScene = preload("res://scenes/CardView.tscn")
+#@onready var cardView: PackedScene = preload("res://scenes/CardView.tscn")
+
+signal playerStateChanged(state: PlayerState)
+signal aiStateChanged(state: PlayerState)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,8 +13,8 @@ func _ready() -> void:
 		Globals.playerDeck = preload("res://resources/TestDeck.tres")
 		Globals.aiDeck = preload("res://resources/TestDeck.tres")
 	
-	for card in Globals.playerDeck.cards:
-		var newView: CardView = cardView.instantiate()
+	#for card in Globals.playerDeck.cards:
+		#var newView: CardView = cardView.instantiate()
 		#newView.card = 
 	
 

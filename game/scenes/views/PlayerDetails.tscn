@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cbwl05b6woocq"]
+
+[ext_resource type="PackedScene" uid="uid://bcqeth77f1vv1" path="res://scenes/views/JewelView.tscn" id="1_6dbqn"]
+[ext_resource type="Script" uid="uid://prn1asv8im84" path="res://scripts/gameplay/PlayerDetailsView.gd" id="1_twgso"]
+
+[node name="PlayerDetails" type="PanelContainer" unique_id=1447806641]
+custom_minimum_size = Vector2(0, 128)
+offset_right = 122.0
+offset_bottom = 128.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+script = ExtResource("1_twgso")
+strength = 99
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2029697657]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1738919986]
+layout_mode = 2
+
+[node name="Title" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=886316385]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1904337082]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Name"
+
+[node name="Strength" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=2119553722]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "99"
+
+[node name="RoundCount" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1484858096]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="RoundJewelView" parent="MarginContainer/VBoxContainer/RoundCount" unique_id=335742343 instance=ExtResource("1_6dbqn")]
+layout_mode = 2
+filled = false
+
+[node name="RoundJewelView2" parent="MarginContainer/VBoxContainer/RoundCount" unique_id=1783094616 instance=ExtResource("1_6dbqn")]
+layout_mode = 2
+filled = false

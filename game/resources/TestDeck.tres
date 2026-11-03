@@ -7,5 +7,6 @@
 
 [resource]
 script = ExtResource("2_unliv")
+name = "Test Deck"
 cards = Array[ExtResource("1_7wka2")]([ExtResource("2_1wccj"), ExtResource("3_1wccj"), ExtResource("3_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj"), ExtResource("2_1wccj")])
 metadata/_custom_type_script = "uid://5r3un1whtcml"

@@ -15,13 +15,15 @@ var nameFontRatio: float;
 var strFontRatio: float;
 var typeFontRatio: float;
 
+var initialHeight: float = 150.0;
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	custom_minimum_size = Vector2(custom_minimum_size.y * 0.7, custom_minimum_size.y)
 	
-	nameFontRatio = nameLbl.get_theme_font_size("font_size") / 100.0
-	strFontRatio = nameLbl.get_theme_font_size("font_size") / 100.0
-	typeFontRatio = nameLbl.get_theme_font_size("font_size") / 100.0
+	nameFontRatio = nameLbl.get_theme_font_size("font_size") / initialHeight
+	strFontRatio = nameLbl.get_theme_font_size("font_size") / initialHeight
+	typeFontRatio = nameLbl.get_theme_font_size("font_size") / initialHeight
 	
 	#updateDetails()
 	updateFonts()

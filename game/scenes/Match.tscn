@@ -2,18 +2,12 @@
 
 [ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
-[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/CardView.tscn" id="2_1w71u"]
+[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="2_1w71u"]
+[ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_a8kd5"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wy775"]
-noise = SubResource("FastNoiseLite_a8kd5")
-
-[sub_resource type="Gradient" id="Gradient_1w71u"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_wy775"]
-gradient = SubResource("Gradient_1w71u")
-fill_to = Vector2(1, 1)
+[sub_resource type="Gradient" id="Gradient_d2rnv"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.35, 0.35, 0.35, 1, 0.75, 0.75, 0.75, 1, 0.35, 0.35, 0.35, 1)
 
 [node name="Controller" type="Control" unique_id=279543502]
 layout_mode = 3
@@ -62,70 +56,29 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer" unique_id=1925124579]
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer" unique_id=1953162522]
 layout_mode = 2
 
-[node name="AIDetails" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=2020551277]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 16
-
-[node name="Portrait" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails" unique_id=927350080]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-texture = SubResource("NoiseTexture2D_wy775")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="RoundCounter" type="HBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails" unique_id=2038283853]
-custom_minimum_size = Vector2(100, 32)
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails/RoundCounter" unique_id=1754771862]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = SubResource("GradientTexture2D_wy775")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="TextureRect2" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/AIDetails/RoundCounter" unique_id=531744881]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = SubResource("GradientTexture2D_wy775")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Spacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1716214776]
+[node name="TopSpacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1038705846]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PlayerDetails" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1591195333]
+[node name="AIDetails" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1447806641 instance=ExtResource("3_tte12")]
+layout_mode = 2
+label = "AI"
+
+[node name="MiddleSpacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1832501836]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
-alignment = 2
 
-[node name="RoundCounter" type="HBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails" unique_id=768767103]
-custom_minimum_size = Vector2(100, 32)
+[node name="PlayerDetails" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1296097969 instance=ExtResource("3_tte12")]
 layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+label = "Player"
+wins = 1
 
-[node name="TextureRect" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails/RoundCounter" unique_id=1139591072]
-custom_minimum_size = Vector2(32, 32)
+[node name="BottomSpacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1913108569]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_wy775")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Portrait" type="TextureRect" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/PlayerDetails" unique_id=400607008]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-texture = SubResource("NoiseTexture2D_wy775")
-expand_mode = 1
-stretch_mode = 5
+size_flags_vertical = 3
 
 [node name="CenterPanel" type="VBoxContainer" parent="Board/HBoxContainer" unique_id=1040531815]
 layout_mode = 2
@@ -136,7 +89,7 @@ theme_override_constants/separation = 32
 [node name="AIBattlefield" type="MarginContainer" parent="Board/HBoxContainer/CenterPanel" unique_id=801935977]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 128
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield" unique_id=1538066332]
 layout_mode = 2
@@ -154,10 +107,17 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Line2D" type="Line2D" parent="Board/HBoxContainer/CenterPanel" unique_id=1389660808]
+points = PackedVector2Array(-16, 508, 597.5, 508, 1211, 508)
+gradient = SubResource("Gradient_d2rnv")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
 [node name="PlayerBattlefield" type="MarginContainer" parent="Board/HBoxContainer/CenterPanel" unique_id=2047648964]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 128
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield" unique_id=642564974]
 layout_mode = 2
@@ -194,10 +154,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = -70.0
-offset_right = 400.0
-offset_bottom = 30.0
+offset_left = -561.0
+offset_top = -150.0
+offset_right = 561.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 8

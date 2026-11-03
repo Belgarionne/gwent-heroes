@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://diq6b08isbifs" path="res://scripts/controllers/DeckSelect.gd" id="1_4qqrg"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_slp7w"]
 [ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/gameplay/DeckData.gd" id="2_hafo7"]
-[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/CardView.tscn" id="2_u04p6"]
+[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="2_u04p6"]
 [ext_resource type="Resource" uid="uid://bc4c7h4q2pgta" path="res://resources/TestDeck.tres" id="3_44hdl"]
-[ext_resource type="Resource" uid="uid://cvke3rywdgdko" path="res://resources/TestDeck2.tres" id="4_44hdl"]
 
 [node name="Controller" type="Control" unique_id=1480373134]
 layout_mode = 3
@@ -15,7 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qqrg")
-decks = Array[ExtResource("2_hafo7")]([ExtResource("3_44hdl"), ExtResource("4_44hdl")])
+decks = Array[ExtResource("2_hafo7")]([ExtResource("3_44hdl"), ExtResource("3_44hdl")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=1104109011]
 layout_mode = 1
@@ -51,7 +50,7 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/DeckContainer" unique_id=396854014]
 layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
@@ -60,6 +59,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/HBoxContainer/DeckContainer/MarginContainer/VBoxContainer" unique_id=1542195533]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Decks"
 horizontal_alignment = 1
 
@@ -79,7 +79,7 @@ size_flags_stretch_ratio = 3.0
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/CardsContainer" unique_id=678834041]
 layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
@@ -89,6 +89,7 @@ layout_mode = 2
 [node name="DeckName" type="Label" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer" unique_id=1254485787]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
 text = "Deck 1"
 horizontal_alignment = 1
 
@@ -99,8 +100,8 @@ size_flags_vertical = 3
 [node name="CardGrid" type="GridContainer" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=79699326]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
 columns = 6
 
 [node name="CardView" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid" unique_id=1702425717 instance=ExtResource("2_u04p6")]
@@ -200,7 +201,7 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightPanel" unique_id=88022226]
 layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
@@ -212,7 +213,7 @@ layout_mode = 2
 
 [node name="SelectedCard" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/CenterContainer" unique_id=6245951 instance=ExtResource("2_u04p6")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 286)
+custom_minimum_size = Vector2(300, 428.571)
 layout_mode = 2
 
 [node name="Spacer" type="Control" parent="MarginContainer/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=2028740733]
