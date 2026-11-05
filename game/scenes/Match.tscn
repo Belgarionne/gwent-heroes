@@ -2,12 +2,9 @@
 
 [ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
-[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="2_1w71u"]
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
 [ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
-[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="5_qn3w3"]
-[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="6_qn3w3"]
-[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/TestUnit2.tres" id="7_bt7kc"]
+[ext_resource type="PackedScene" uid="uid://bbkyhb5pfw8iw" path="res://scenes/views/CardHandView.tscn" id="8_bt7kc"]
 
 [sub_resource type="Gradient" id="Gradient_d2rnv"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -68,6 +65,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="AIDetails" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1447806641 instance=ExtResource("3_tte12")]
+unique_name_in_owner = true
 layout_mode = 2
 label = "AI"
 
@@ -76,6 +74,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="PlayerDetails" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1296097969 instance=ExtResource("3_tte12")]
+unique_name_in_owner = true
 layout_mode = 2
 label = "Player"
 wins = 1
@@ -95,25 +94,25 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_top = 128
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield" unique_id=1538066332]
+[node name="AIRows" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/AIBattlefield" unique_id=1538066332]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="BattleRowView" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=118687514 instance=ExtResource("4_y3yhn")]
+[node name="AIRow3" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=704208422 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
+rowIndex = 2
 totalStrength = 0
-units = Array[ExtResource("5_qn3w3")]([ExtResource("7_bt7kc"), ExtResource("6_qn3w3")])
 
-[node name="BattleRowView2" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=1803808156 instance=ExtResource("4_y3yhn")]
+[node name="AIRow2" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=1803808156 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
+rowIndex = 1
 totalStrength = 0
-units = Array[ExtResource("5_qn3w3")]([])
 
-[node name="BattleRowView3" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/VBoxContainer" unique_id=704208422 instance=ExtResource("4_y3yhn")]
+[node name="AIRow1" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=118687514 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
 totalStrength = 0
-units = Array[ExtResource("5_qn3w3")]([])
 
 [node name="Line2D" type="Line2D" parent="Board/HBoxContainer/CenterPanel" unique_id=1389660808]
 points = PackedVector2Array(-16, 508, 597.5, 508, 1211, 508)
@@ -127,23 +126,24 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_bottom = 128
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield" unique_id=642564974]
+[node name="PlayerRows" type="VBoxContainer" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield" unique_id=642564974]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BattleRowView" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=803647463 instance=ExtResource("4_y3yhn")]
+[node name="PlayerRow1" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=803647463 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
 totalStrength = 0
 
-[node name="BattleRowView2" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1732827960 instance=ExtResource("4_y3yhn")]
+[node name="PlayerRow2" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=1732827960 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
+rowIndex = 1
 totalStrength = 0
-units = Array[ExtResource("5_qn3w3")]([])
 
-[node name="BattleRowView3" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/VBoxContainer" unique_id=1712244858 instance=ExtResource("4_y3yhn")]
+[node name="PlayerRow3" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=1712244858 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
+rowIndex = 2
 totalStrength = 0
-units = Array[ExtResource("5_qn3w3")]([])
 
 [node name="RightPanel" type="PanelContainer" parent="Board/HBoxContainer" unique_id=128104800]
 layout_mode = 2
@@ -156,48 +156,21 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="PlayerHand" type="HBoxContainer" parent="." unique_id=726090715]
+[node name="PlayerHand" parent="." unique_id=393038573 instance=ExtResource("8_bt7kc")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.975
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.98
-offset_left = -561.0
+anchor_bottom = 1.0
+offset_left = -165.5
 offset_top = -150.0
-offset_right = 561.0
+offset_right = 165.5
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 8
-alignment = 1
 
-[node name="CardView" parent="PlayerHand" unique_id=1656369051 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView2" parent="PlayerHand" unique_id=754844313 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView3" parent="PlayerHand" unique_id=1665085265 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView4" parent="PlayerHand" unique_id=1363263649 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView5" parent="PlayerHand" unique_id=29288165 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView6" parent="PlayerHand" unique_id=473219881 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView7" parent="PlayerHand" unique_id=1659127302 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView8" parent="PlayerHand" unique_id=2118203576 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView9" parent="PlayerHand" unique_id=719834012 instance=ExtResource("2_1w71u")]
-layout_mode = 2
-
-[node name="CardView10" parent="PlayerHand" unique_id=2119348814 instance=ExtResource("2_1w71u")]
-layout_mode = 2
+[connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@46306" to="PlayerHand/@Control@46306" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@46307" to="PlayerHand/@Control@46307" method="updateFonts"]

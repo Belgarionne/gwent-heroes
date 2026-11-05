@@ -2,9 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cmh564nywt68o" path="res://art/circle.png" id="1_lir8e"]
 [ext_resource type="Script" uid="uid://w7pu26r300gi" path="res://scripts/views/BattleRowView.gd" id="1_p8io0"]
-[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_p8io0"]
-[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="3_f32lt"]
-[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/TestUnit2.tres" id="4_yoad8"]
 
 [node name="BattleRowView" type="Control" unique_id=118687514]
 custom_minimum_size = Vector2(256, 100)
@@ -15,7 +12,6 @@ offset_bottom = 64.0
 size_flags_vertical = 0
 script = ExtResource("1_p8io0")
 totalStrength = 1
-units = Array[ExtResource("2_p8io0")]([ExtResource("3_f32lt"), ExtResource("3_f32lt"), ExtResource("4_yoad8")])
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=808782992]
 layout_mode = 1
@@ -24,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 50.0
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1151448861]
 layout_mode = 2
@@ -50,6 +47,7 @@ offset_bottom = 32.0
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+mouse_filter = 0
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=578803667]
 self_modulate = Color(0.7452255, 0.49417412, 0, 1)

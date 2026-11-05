@@ -1,10 +1,10 @@
 @tool
 extends Control
 
-@export var data: CardData:
-	get: return data
+@export var unit: CardData:
+	get: return unit
 	set(value):
-		data = value
+		unit = value
 		refresh()
 
 @onready var art: TextureRect = %Art
@@ -13,16 +13,14 @@ extends Control
 func refresh() -> void:
 	if not is_node_ready(): await ready
 	
-	if data == null:
+	if unit == null:
 		art.visible = false
 		strengthLbl.visible = false
 		return
 	
-	if data.type != CardData.Type.UNIT:
-		print("UnitView displaying non-unit card: " + data.name)
-		
+	if unit.type != CardData.Type.UNIT:
+		print("UnitView displaying non-unit card: " + unit.name)
 		strengthLbl.text = "0"
-		
 	else:
-		strengthLbl.text = str(data.strength)
-		art.texture = data.image
+		strengthLbl.text = str(unit.strength)
+		art.texture = unit.image
