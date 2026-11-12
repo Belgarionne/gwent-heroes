@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ds1g76rb02rrk"]
+
+[ext_resource type="Script" uid="uid://cpltugvydgq2u" path="res://scripts/views/DeckCardsView.gd" id="1_guqm4"]
+
+[node name="DeckView" type="GridContainer" unique_id=296682286]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 6
+script = ExtResource("1_guqm4")

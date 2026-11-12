@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dxufmkh2tev82"]
+
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_72i1e"]
+[ext_resource type="Script" uid="uid://boeopat6tjb0d" path="res://scripts/views/UnitView.gd" id="1_gq1b5"]
+
+[sub_resource type="Gradient" id="Gradient_72i1e"]
+colors = PackedColorArray(0.2, 0.2, 0.2, 1, 0.2, 0.2, 0.2, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wy775"]
+gradient = SubResource("Gradient_72i1e")
+
+[node name="UnitView" type="Control" unique_id=744529644]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 92.0
+offset_bottom = 92.0
+script = ExtResource("1_gq1b5")
+
+[node name="Background" type="TextureRect" parent="." unique_id=466365237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_wy775")
+expand_mode = 1
+
+[node name="Art" type="TextureRect" parent="." unique_id=874882237]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_72i1e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Strength" type="Label" parent="." unique_id=953191255]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 2

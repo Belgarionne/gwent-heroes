@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bbkyhb5pfw8iw"]
+
+[ext_resource type="Script" uid="uid://cf43qxyqi13d5" path="res://scripts/views/CardHandView.gd" id="1_sut0f"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_n2vic"]
+[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/TestUnit2.tres" id="3_x52kj"]
+[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="4_i2iui"]
+
+[node name="CardHandView" type="HBoxContainer" unique_id=393038573]
+theme_override_constants/separation = 8
+alignment = 1
+script = ExtResource("1_sut0f")
+cards = Array[ExtResource("2_n2vic")]([ExtResource("3_x52kj"), ExtResource("4_i2iui"), ExtResource("4_i2iui")])
+
+[connection signal="resized" from="CardView" to="CardView" method="updateFonts"]
+[connection signal="resized" from="@Control@45143" to="@Control@45143" method="updateFonts"]
+[connection signal="resized" from="@Control@45144" to="@Control@45144" method="updateFonts"]

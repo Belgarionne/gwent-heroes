@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://brsm1iuwah1xf"]
+
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_ymp4y"]
+
+[resource]
+script = ExtResource("1_ymp4y")
+name = "TestWeather"
+type = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

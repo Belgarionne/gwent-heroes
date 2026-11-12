@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="UnitCard" format=3 uid="uid://dsgqq8ne3o7m8"]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dsgqq8ne3o7m8"]
 
-[ext_resource type="Script" uid="uid://dq6atn3kh6m0f" path="res://scripts/gameplay/UnitCard.gd" id="1_y3qwm"]
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_ig8jk"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_y3qwm"]
 
 [resource]
 script = ExtResource("1_y3qwm")
-strength = 10
 name = "TestUnit"
-metadata/_custom_type_script = "uid://dq6atn3kh6m0f"
+image = ExtResource("1_ig8jk")
+strength = 20
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"
