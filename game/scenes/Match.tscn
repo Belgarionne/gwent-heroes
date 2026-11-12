@@ -172,5 +172,5 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@46306" to="PlayerHand/@Control@46306" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@46307" to="PlayerHand/@Control@46307" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@19833" to="PlayerHand/@Control@19833" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@19834" to="PlayerHand/@Control@19834" method="updateFonts"]
