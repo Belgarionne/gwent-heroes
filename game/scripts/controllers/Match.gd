@@ -1,13 +1,24 @@
 extends Control
 
-@onready var playerHand = %PlayerHand
-@onready var playerDetails = %PlayerDetails
-@onready var aiDetails = %AIDetails
+@onready var playerHand: CardHandView = %PlayerHand
+@onready var playerDetails: PlayerDetailsView = %PlayerDetails
+@onready var playerDrawPile: CardPileView = %PlayerDrawPile
+@onready var playerDiscardPile: CardPileView = %PlayerDiscardPile
+
+@onready var aiHand: CardHandView = %AIHand
+@onready var aiDetails: PlayerDetailsView = %AIDetails
+@onready var aiDrawPile: CardPileView = %AIDrawPile
+@onready var aiDiscardPile: CardPileView = %AIDiscardPile
+
+@onready var selectedCard: CardView = %SelectedCard
+@onready var weatherCard: CardView = %Weather
+
+@onready var passButton: Button = %PassButton
 
 var aiRows: Array[BattleRowView]
 var playerRows: Array[BattleRowView]
 
-var players: Array[PlayerState] = []
+var state: MatchState = null
 
 var selectedCardIndex = -1
 
@@ -18,9 +29,7 @@ func _ready() -> void:
 		Globals.playerDeck = preload("res://resources/TestDeck.tres")
 		Globals.aiDeck = preload("res://resources/TestDeck.tres")
 	
-	setupMatch()
-	
-	playerHand.cardSelected.connect(selectCard)
+	state = MatchState.new(Globals.playerDeck, Globals.aiDeck)
 	
 	aiRows = [
 		%AIRows.get_child(0) as BattleRowView,
@@ -34,87 +43,71 @@ func _ready() -> void:
 		%PlayerRows.get_child(2) as BattleRowView
 	]
 	
-	# Only need to hand row select events for the player (AI doesn't use input signals)
-	for row in playerRows:
-		row.rowSelected.connect(func(index): selectRow(players[0], index))
+	state.player.drawCards(10)
+	state.ai.drawCards(10)
 	
 	afterAction()
 
-func setupMatch() -> void:
-	var player = PlayerState.new()
-	for card in Globals.playerDeck.cards:
-		player.drawPile.append(card.duplicate())
-	player.drawPile.shuffle()
-	
-	var ai = PlayerState.new()
-	for card in Globals.aiDeck.cards:
-		ai.drawPile.append(card.duplicate())
-	ai.drawPile.shuffle()
-	
-	players = [player, ai]
-	
-	for p in players:
-		drawCards(p, 10)
+func _input(event: InputEvent) -> void:
+	# ToDo: Make sure it is the player's turn
+	if event is InputEventMouseButton and event.pressed:
+		var clickedIndex = playerHand.getCardIndexAt(event.global_position)
+		if clickedIndex >= 0 and clickedIndex == selectedCardIndex:
+			print("Play Card")
+			playCard(state.player, selectedCardIndex)
+		else:
+			selectCard(0, clickedIndex)
 
-func selectCard(index: int) -> void:
-	if index == selectedCardIndex:
-		selectedCardIndex = -1
+func selectCard(playerIndex: int, cardIndex: int) -> void:
+	if playerIndex == 0:
+		playerHand.selectedIndex = cardIndex
+		selectedCardIndex = cardIndex
+		selectedCard.card = state.player.hand[selectedCardIndex] if selectedCardIndex >= 0  else null
 	else:
-		selectedCardIndex = index
-	print("Selected card at: " + str(selectedCardIndex))
+		aiHand.selectedIndex = cardIndex
 
-func selectRow(state: PlayerState, row: int) -> void:
-	if selectedCardIndex >= 0:
-		playCard(state, selectedCardIndex, row)
+func deselectCard(playerIndex: int) -> void:
+	selectCard(playerIndex, -1)
 
-func playCard(player: PlayerState, cardIndex: int, row: int) -> void:
-	var card: CardData = player.hand[cardIndex]
+func playCard(player: PlayerState, cardIndex: int) -> void:
+	state.playCard(player, cardIndex)
 	
-	if card.type == CardData.Type.UNIT:
-		print("Playing Unit at row: " + str(row))
-		player.battlefieldRows[row].append(card)
-	else:
-		print("Playing a non-unit card at row: " + str(row))
+	# Deselect both players cards
+	deselectCard(0)
+	deselectCard(1)
 	
-	player.hand.pop_at(cardIndex)
-	selectedCardIndex = -1
 	afterAction()
 	
 	# ToDo: Alternate turns here
 
-func drawCards(player: PlayerState, count: int) -> void:
-	for i in count:
-		if player.drawPile.is_empty(): return
-		player.hand.append(player.drawPile.pop_back())
-
 func afterAction() -> void:
-	recalculateStrengths()
 	refreshViews()
 
-func recalculateStrengths() -> void:
-	for player in players:
-		player.totalStrength = 0
-		var rowIndex = 0
-		for row in player.battlefieldRows:
-			player.rowStrengths[rowIndex] = 0
-			for unit: CardData in row:
-				player.totalStrength += unit.strength
-				player.rowStrengths[rowIndex] += unit.strength
-			rowIndex += 1
-
 func refreshViews() -> void:
-	playerHand.cards = players[0].hand
+	weatherCard.card = state.weather
 	
-	playerDetails.wins = players[0].wins
-	playerDetails.strength = players[0].totalStrength
+	# Player
+	playerHand.cards = state.player.hand
+	playerDetails.wins = state.player.wins
+	playerDetails.strength = state.getTotalStrength(state.player)
+	playerDetails.passed = state.player.passed
+	playerDrawPile.count = state.player.drawPile.size()
+	playerDiscardPile.count = 0 # ToDo: Add discard pile
 	
-	aiDetails.wins = players[1].wins
-	aiDetails.strength = players[1].totalStrength
+	# AI
+	aiHand.cards = state.ai.hand
+	aiDetails.wins = state.ai.wins
+	aiDetails.strength = state.getTotalStrength(state.ai)
+	aiDetails.passed = state.ai.passed
+	aiDrawPile.count = state.ai.drawPile.size()
+	aiDiscardPile.count = 0 # ToDo: Add discard pile
 	
+	# Battlefield
 	for i in 3:
-		playerRows[i].totalStrength = players[0].rowStrengths[playerRows[i].rowIndex]
-		playerRows[i].units.assign(players[0].battlefieldRows[playerRows[i].rowIndex])
-		playerRows[i].refresh(players[0])
+		var playerRow: int = playerRows[i].rowIndex
+		playerRows[i].totalStrength = state.getRowStrength(state.player, playerRow)
+		playerRows[i].units = state.player.getRow(playerRow)
 		
-		aiRows[i].units.assign(players[1].battlefieldRows[aiRows[i].rowIndex])
-		aiRows[i].totalStrength = players[1].rowStrengths[aiRows[i].rowIndex]
+		var aiRow: int = aiRows[i].rowIndex
+		aiRows[i].totalStrength = state.getRowStrength(state.ai, aiRow)
+		aiRows[i].units = state.ai.getRow(aiRow)

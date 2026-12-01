@@ -7,13 +7,13 @@ signal deckSelected(deck: DeckData)
 	get: return decks
 	set(value):
 		decks = value
-		updateDecks()
+		refresh()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	item_selected.connect(func(index): deckSelected.emit(decks[index]))
 
-func updateDecks() -> void:
+func refresh() -> void:
 	if not is_node_ready(): await ready
 	
 	clear()

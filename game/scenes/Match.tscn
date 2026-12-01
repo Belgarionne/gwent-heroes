@@ -3,14 +3,29 @@
 [ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
+[ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="4_lx5da"]
 [ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
+[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/TestWeather.tres" id="5_bt7kc"]
+[ext_resource type="PackedScene" uid="uid://bt40awvf1j0a8" path="res://scenes/views/CardPileView.tscn" id="5_lx5da"]
 [ext_resource type="PackedScene" uid="uid://bbkyhb5pfw8iw" path="res://scenes/views/CardHandView.tscn" id="8_bt7kc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8kd5"]
+bg_color = Color(0.20392157, 0.101960786, 0.101960786, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ynwie"]
+bg_color = Color(0.078431375, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6lei"]
+bg_color = Color(0.4392157, 0.21960784, 0.21960784, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tf1p"]
+bg_color = Color(0.20392157, 0.101960786, 0.101960786, 0.3019608)
 
 [sub_resource type="Gradient" id="Gradient_d2rnv"]
 offsets = PackedFloat32Array(0, 0.5, 1)
 colors = PackedColorArray(0.35, 0.35, 0.35, 1, 0.75, 0.75, 0.75, 1, 0.35, 0.35, 0.35, 1)
 
-[node name="Controller" type="Control" unique_id=279543502]
+[node name="Match" type="Control" unique_id=279543502]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,6 +88,26 @@ label = "AI"
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Weather" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=129351331 instance=ExtResource("4_lx5da")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 300)
+layout_mode = 2
+card = ExtResource("5_bt7kc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1523998759]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1038512062]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Weather"
+horizontal_alignment = 1
+
+[node name="MiddleSpacer2" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1051927999]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="PlayerDetails" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1296097969 instance=ExtResource("3_tte12")]
 unique_name_in_owner = true
 layout_mode = 2
@@ -82,6 +117,18 @@ wins = 1
 [node name="BottomSpacer" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1913108569]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="PassButton" type="Button" parent="Board/HBoxContainer/LeftPanel/MarginContainer" unique_id=1217322557]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_a8kd5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ynwie")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s6lei")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_5tf1p")
+text = "Pass"
 
 [node name="CenterPanel" type="VBoxContainer" parent="Board/HBoxContainer" unique_id=1040531815]
 layout_mode = 2
@@ -156,6 +203,98 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer" unique_id=919027630]
+layout_mode = 2
+
+[node name="AIPiles" type="HBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=375676922]
+layout_mode = 2
+
+[node name="DrawGroup" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles" unique_id=546461300]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AIDrawPile" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles/DrawGroup" unique_id=1722191736 instance=ExtResource("5_lx5da")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles/DrawGroup" unique_id=1690967039]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Draw"
+horizontal_alignment = 1
+
+[node name="DiscardGroup" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles" unique_id=214642710]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AIDiscardPile" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles/DiscardGroup" unique_id=595890580 instance=ExtResource("5_lx5da")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/AIPiles/DiscardGroup" unique_id=287633233]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Discard"
+horizontal_alignment = 1
+
+[node name="MiddleSpacer1" type="Control" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=325569144]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SelectedCard" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=1149068324 instance=ExtResource("4_lx5da")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 300)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=1380800813]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1022911296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Selected Card"
+horizontal_alignment = 1
+
+[node name="MiddleSpacer2" type="Control" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1965138646]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerPiles" type="HBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer" unique_id=1901038506]
+layout_mode = 2
+
+[node name="DrawGroup" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles" unique_id=1120253138]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles/DrawGroup" unique_id=1073021838]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Draw"
+horizontal_alignment = 1
+
+[node name="PlayerDrawPile" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles/DrawGroup" unique_id=994869126 instance=ExtResource("5_lx5da")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DiscardGroup" type="VBoxContainer" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles" unique_id=557945707]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles/DiscardGroup" unique_id=1294478575]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Discard"
+horizontal_alignment = 1
+
+[node name="PlayerDiscardPile" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/PlayerPiles/DiscardGroup" unique_id=1489398334 instance=ExtResource("5_lx5da")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
 [node name="PlayerHand" parent="." unique_id=393038573 instance=ExtResource("8_bt7kc")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -165,12 +304,31 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -165.5
-offset_top = -150.0
-offset_right = 165.5
+offset_top = -32.0
+offset_right = 165.0
 offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
+selectedIndex = -1
+
+[node name="AIHand" parent="." unique_id=570905668 instance=ExtResource("8_bt7kc")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.5
+offset_top = 182.0
+offset_right = 165.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 0
+selectedIndex = -1
+flipped = true
 
 [connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@19818" to="PlayerHand/@Control@19818" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@19819" to="PlayerHand/@Control@19819" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@77699" to="PlayerHand/@Control@77699" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@77700" to="PlayerHand/@Control@77700" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@77703" to="AIHand/@Control@77703" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@77704" to="AIHand/@Control@77704" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@77705" to="AIHand/@Control@77705" method="updateFonts"]
