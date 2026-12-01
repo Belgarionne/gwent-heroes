@@ -2,24 +2,39 @@
 
 [ext_resource type="Script" uid="uid://c5sy02qdmasc4" path="res://scripts/views/CardView.gd" id="1_8lhvk"]
 [ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="2_k6mhu"]
+[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="2_mdodn"]
 
-[sub_resource type="Gradient" id="Gradient_b168g"]
+[sub_resource type="Gradient" id="Gradient_k6mhu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_wy775"]
-gradient = SubResource("Gradient_b168g")
+gradient = SubResource("Gradient_k6mhu")
 
 [node name="CardView" type="Control" unique_id=129351331]
 custom_minimum_size = Vector2(105, 150)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 70.0
-offset_bottom = 100.0
-size_flags_horizontal = 0
-size_flags_vertical = 0
+offset_right = 105.0
+offset_bottom = 150.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_visual_only = false
 script = ExtResource("1_8lhvk")
+card = ExtResource("2_mdodn")
 
-[node name="Background" type="TextureRect" parent="." unique_id=850249610]
+[node name="Front" type="Control" parent="." unique_id=1202595830]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Background" type="TextureRect" parent="Front" unique_id=1560957944]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +44,7 @@ grow_vertical = 2
 texture = SubResource("GradientTexture1D_wy775")
 expand_mode = 1
 
-[node name="Art" type="TextureRect" parent="." unique_id=1698813766]
+[node name="Art" type="TextureRect" parent="Front" unique_id=433857747]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -42,7 +57,7 @@ texture = ExtResource("2_k6mhu")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="NameLabel" type="Label" parent="." unique_id=22574087]
+[node name="NameLabel" type="Label" parent="Front" unique_id=2079844164]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 24)
 layout_mode = 1
@@ -52,12 +67,12 @@ anchor_top = 0.8
 anchor_right = 0.92
 anchor_bottom = 0.96
 theme_override_font_sizes/font_size = 10
-text = "Commander"
+text = "TestUnit"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="StrengthLabel" type="Label" parent="." unique_id=64273909]
+[node name="StrengthLabel" type="Label" parent="Front" unique_id=879552728]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -66,10 +81,10 @@ anchor_top = 0.04
 anchor_right = 0.3
 anchor_bottom = 0.16
 theme_override_font_sizes/font_size = 10
-text = "99"
+text = "20"
 vertical_alignment = 1
 
-[node name="TypeLabel" type="Label" parent="." unique_id=1370750446]
+[node name="TypeLabel" type="Label" parent="Front" unique_id=1823948858]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -78,9 +93,30 @@ anchor_top = 0.04
 anchor_right = 0.9
 anchor_bottom = 0.16
 theme_override_font_sizes/font_size = 10
-text = "Weather"
+text = "Unit"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
+
+[node name="Back" type="Control" parent="." unique_id=950356405]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Background" type="TextureRect" parent="Back" unique_id=254050113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_wy775")
+expand_mode = 1
 
 [connection signal="resized" from="." to="." method="updateFonts"]

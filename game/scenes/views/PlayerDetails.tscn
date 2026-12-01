@@ -11,6 +11,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 script = ExtResource("1_twgso")
 strength = 99
+passed = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2029697657]
 layout_mode = 2
@@ -53,3 +54,13 @@ filled = false
 [node name="RoundJewelView2" parent="MarginContainer/VBoxContainer/RoundCount" unique_id=1783094616 instance=ExtResource("1_6dbqn")]
 layout_mode = 2
 filled = false
+
+[node name="PassLabel" type="Label" parent="MarginContainer" unique_id=1265076429]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Passed"
+horizontal_alignment = 2
+vertical_alignment = 2

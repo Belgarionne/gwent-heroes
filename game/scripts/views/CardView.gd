@@ -7,12 +7,28 @@ signal clicked(card: CardData)
 	get: return card
 	set(value):
 		card = value
-		updateDetails()
+		refresh()
+
+# Whether the card is flipped to not show details or not (back facing up)
+@export var flipped: bool = false:
+	get: return flipped
+	set(value):
+		flipped = value
+		refresh()
+
+@export var selected: bool = false:
+	get: return selected
+	set(value):
+		selected = value
+		refresh()
 
 @onready var nameLbl: Label = %NameLabel
 @onready var strLbl: Label = %StrengthLabel
 @onready var typeLbl: Label = %TypeLabel
 @onready var art: TextureRect = %Art
+
+@onready var frontRoot: Control = %Front
+@onready var backRoot: Control = %Back
 
 var nameFontRatio: float;
 var strFontRatio: float;
@@ -23,6 +39,7 @@ var initialHeight: float = 150.0;
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		clicked.emit(card)
+		accept_event()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,9 +50,9 @@ func _ready() -> void:
 	typeFontRatio = nameLbl.get_theme_font_size("font_size") / initialHeight
 	
 	#updateDetails()
-	updateFonts()
+	scaleFonts()
 
-func updateFonts():
+func scaleFonts():
 	if not is_node_ready(): await ready
 	
 	var height = size.y
@@ -48,14 +65,27 @@ func updateFonts():
 func setFontSize(label: Label, fontSize: float):
 	label.add_theme_font_size_override("font_size", max(1, roundi(fontSize)))
 
-func updateDetails():
+func refresh():
 	if not is_node_ready(): await ready
 	
-	if card == null:
-		visible = false
+	if selected:
+		scale.x = 1.25
+		scale.y = 1.25
+		offset_transform_position.y = -16
+		z_index = 1
+	else:
+		scale.x = 1.0
+		scale.y = 1.0
+		offset_transform_position.y = 0
+		z_index = 0
+	
+	if flipped or card == null:
+		frontRoot.visible = false
+		backRoot.visible = true
 		return
 	else:
-		visible = true
+		frontRoot.visible = true
+		backRoot.visible = false
 	
 	nameLbl.text = card.name
 	art.texture = card.image
