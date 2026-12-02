@@ -22,12 +22,13 @@ func _ready() -> void:
 func playMatch() -> void:
 	get_tree().change_scene_to_file("res://scenes/Match.tscn")
 
-func selectCard(card: CardData):
-	selectedCard.card = card
+func selectCard(index: int) -> void:
+	selectedCard.card = Globals.playerDeck.cards[index] if index >= 0 else null
+	cardGrid.selectedIndex = index
 
 func selectDeck(deck: DeckData) -> void:
 	if !is_node_ready(): return
 	
 	Globals.playerDeck = deck
 	cardGrid.deck = deck
-	selectCard(deck.cards[0])
+	selectCard(-1)

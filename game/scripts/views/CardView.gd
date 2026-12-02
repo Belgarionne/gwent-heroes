@@ -1,7 +1,7 @@
 @tool
 class_name CardView extends Control
 
-signal clicked(card: CardData)
+signal clicked()
 
 @export var card: CardData:
 	get: return card
@@ -38,7 +38,7 @@ var initialHeight: float = 150.0;
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		clicked.emit(card)
+		clicked.emit()
 		accept_event()
 
 # Called when the node enters the scene tree for the first time.
@@ -52,7 +52,7 @@ func _ready() -> void:
 	#updateDetails()
 	scaleFonts()
 
-func scaleFonts():
+func scaleFonts() -> void:
 	if not is_node_ready(): await ready
 	
 	var height = size.y
@@ -62,10 +62,10 @@ func scaleFonts():
 	setFontSize(typeLbl, height * typeFontRatio)
 	setFontSize(nameLbl, height * nameFontRatio)
 
-func setFontSize(label: Label, fontSize: float):
+func setFontSize(label: Label, fontSize: float) -> void:
 	label.add_theme_font_size_override("font_size", max(1, roundi(fontSize)))
 
-func refresh():
+func refresh() -> void:
 	if not is_node_ready(): await ready
 	
 	if selected:

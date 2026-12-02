@@ -1,6 +1,9 @@
 @tool
 class_name CardHandView extends Control
 
+signal cardSelected(index: int)
+signal cardDoubleSelected(index: int)
+
 var cardView: PackedScene = preload("res://scenes/views/CardView.tscn")
 
 @export var cardHeight: float = 150:
@@ -21,25 +24,17 @@ var cardView: PackedScene = preload("res://scenes/views/CardView.tscn")
 		flipped = value
 		refresh()
 
+@export var active: bool = true:
+	get: return active
+	set(value):
+		active = value
+		refreshOffset()
+
 @export var cards: Array[CardData]:
 	get: return cards
 	set(value):
 		cards = value
 		refresh()
-
-func getCardIndexAt(pos: Vector2) -> int:
-	# Check selected card first because it covers others
-	if selectedIndex >= 0 and get_child(selectedIndex).get_global_rect().has_point(pos):
-		return selectedIndex
-	
-	for i in range(get_child_count() - 1, -1, -1):
-		if get_child(i).get_global_rect().has_point(pos):
-			return i
-		# Optional check algorithm if rotation is added later
-		#var local: Vector2 = get_child(i).get_global_transform().affine_inverse() * pos
-		#if Rect2(Vector2.ZERO, get_child(i).size).has_point(local):
-			#return i
-	return -1
 
 func refreshSelected():
 	for i in get_child_count():
@@ -49,6 +44,9 @@ func refreshSelected():
 	if selectedIndex >= 0:
 		var selectedCard: CardView = get_child(selectedIndex)
 		selectedCard.selected = true
+
+func refreshOffset() -> void:
+	offset_transform_enabled = !active
 
 func refresh() -> void:
 	if not is_node_ready(): await ready
@@ -64,4 +62,15 @@ func refresh() -> void:
 		node.custom_minimum_size.y = cardHeight
 		node.custom_minimum_size.x = cardHeight * 0.7
 		
+		node.clicked.connect(func(): cardClicked(i))
+		
 		add_child(node)
+
+func cardClicked(index: int) -> void:
+	if !active: return
+	
+	if index == selectedIndex:
+		cardDoubleSelected.emit(index)
+	else:
+		selectedIndex = index
+		cardSelected.emit(index)
