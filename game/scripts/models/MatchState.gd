@@ -19,7 +19,7 @@ func getUnitStrength(player: PlayerState, rowIndex: int, unitIndex: int) -> int:
 	if weather != null and weather.row == rowIndex:
 		return 1
 	
-	return player.getRow(rowIndex)[unitIndex].strength
+	return player.getRow(rowIndex)[unitIndex].data.strength
 
 func getRowStrength(player: PlayerState, rowIndex: int) -> int:
 	var result = 0
@@ -35,15 +35,27 @@ func getTotalStrength(player: PlayerState) -> int:
 	
 	return result
 
+func recalculateUnitStrengths(player: PlayerState) -> void:
+	for rowIndex in 3:
+		var row = player.getRow(rowIndex)
+		for unitIndex in row.size():
+			row[unitIndex].strength = getUnitStrength(player, rowIndex, unitIndex)
+
 func playCard(player: PlayerState, cardIndex: int) -> bool:
 	var card: CardData = player.hand[cardIndex]
 	
 	if card.type == CardData.Type.UNIT:
 		print("Playing Unit at row: " + str(card.row))
 		player.addUnit(card, card.row)
+	elif card.type == CardData.Type.WEATHER:
+		print("Playing weather: " + card.name)
+		weather = card.duplicate()
 	else:
-		print("Playing a non-unit card at row: " + str(card.row))
+		print("Playing an unhandled card: " + str(card.name))
 	
 	player.hand.pop_at(cardIndex)
+	
+	recalculateUnitStrengths(player)
+	recalculateUnitStrengths(ai)
 	
 	return true

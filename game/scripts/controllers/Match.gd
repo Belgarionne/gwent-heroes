@@ -53,6 +53,7 @@ func _ready() -> void:
 	state.ai.drawCards(10)
 	
 	currentTurn = randi_range(0, 1)
+	selectedCard.card = null
 	afterAction()
 
 func _unhandled_input(event: InputEvent) -> void:
