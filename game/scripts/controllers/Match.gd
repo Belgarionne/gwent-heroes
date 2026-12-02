@@ -22,6 +22,8 @@ var state: MatchState = null
 
 var selectedCardIndex = -1
 
+var currentTurn: int = 0 # 0 = Player, 1 = AI
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Shouldn't happen if using normal scene flow, this is just for individual testing
@@ -43,26 +45,24 @@ func _ready() -> void:
 		%PlayerRows.get_child(2) as BattleRowView
 	]
 	
+	passButton.pressed.connect(func(): passRound(state.player))
+	playerHand.cardSelected.connect(func(index: int): selectedCard.card = state.player.hand[index])
+	playerHand.cardDoubleSelected.connect(func(index: int): playCard(state.player, index))
+	
 	state.player.drawCards(10)
 	state.ai.drawCards(10)
 	
+	currentTurn = randi_range(0, 1)
 	afterAction()
 
-func _input(event: InputEvent) -> void:
-	# ToDo: Make sure it is the player's turn
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		var clickedIndex = playerHand.getCardIndexAt(event.global_position)
-		if clickedIndex >= 0 and clickedIndex == selectedCardIndex:
-			print("Play Card")
-			playCard(state.player, selectedCardIndex)
-		else:
-			selectCard(0, clickedIndex)
+		playerHand.selectedIndex = -1
+		selectedCard.card = null
 
 func selectCard(playerIndex: int, cardIndex: int) -> void:
 	if playerIndex == 0:
 		playerHand.selectedIndex = cardIndex
-		selectedCardIndex = cardIndex
-		selectedCard.card = state.player.hand[selectedCardIndex] if selectedCardIndex >= 0  else null
 	else:
 		aiHand.selectedIndex = cardIndex
 
@@ -77,11 +77,39 @@ func playCard(player: PlayerState, cardIndex: int) -> void:
 	deselectCard(1)
 	
 	afterAction()
-	
-	# ToDo: Alternate turns here
+
+func passRound(player: PlayerState) -> void:
+	player.passed = true
+	afterAction()
 
 func afterAction() -> void:
 	refreshViews()
+	
+	currentTurn = (currentTurn + 1) % 2 # Alternate between 0 and 1
+	
+	var playerActive: bool = !state.player.passed and currentTurn == 0
+	var aiActive: bool = !state.ai.passed and currentTurn == 1
+	
+	passButton.disabled = !playerActive
+	playerHand.active = playerActive
+	aiHand.active = aiActive
+	
+	if state.player.passed and state.ai.passed:
+		currentTurn = -1 # Neither player's turn
+		print("End round")
+		return
+	
+	if currentTurn == 1:
+		processAITurn()
+
+func processAITurn() -> void:
+	# ToDo: Add actual AI logic here
+	await get_tree().create_timer(3).timeout
+	
+	if state.player.passed:
+		passRound(state.ai)
+	else:
+		afterAction()
 
 func refreshViews() -> void:
 	weatherCard.card = state.weather

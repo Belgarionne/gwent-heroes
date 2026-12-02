@@ -1,8 +1,6 @@
 @tool
 class_name BattleRowView extends Control
 
-signal clicked(row: int)
-
 @export var rowIndex: int = 0
 
 @export var totalStrength: int = 0:
@@ -21,10 +19,6 @@ signal clicked(row: int)
 @onready var strengthLbl: Label = %TotalStrength
 
 var unitView: PackedScene = preload("res://scenes/views/UnitView.tscn")
-
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		clicked.emit(rowIndex)
 
 func refreshStrength() -> void:
 	if not is_node_ready(): await ready
