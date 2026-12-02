@@ -9,7 +9,7 @@ class_name BattleRowView extends Control
 		totalStrength = value
 		refreshStrength()
 
-@export var units: Array[CardData]:
+var units: Array[UnitState]:
 	get: return units
 	set(value):
 		units = value
