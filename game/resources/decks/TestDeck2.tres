@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_aqgoo"]
 [ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/models/DeckData.gd" id="2_6ojod"]
-[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/TestUnit.tres" id="2_yh57h"]
-[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/TestUnit2.tres" id="3_tsq2w"]
-[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/TestWeather.tres" id="4_hns7n"]
+[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/cards/TestUnit.tres" id="2_yh57h"]
+[ext_resource type="Resource" uid="uid://due8ahbamsfck" path="res://resources/cards/TestUnit2.tres" id="3_tsq2w"]
+[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/cards/TestWeather.tres" id="4_hns7n"]
 
 [resource]
 script = ExtResource("2_6ojod")

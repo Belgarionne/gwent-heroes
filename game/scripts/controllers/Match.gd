@@ -19,19 +19,21 @@ var aiRows: Array[BattleRowView]
 var playerRows: Array[BattleRowView]
 
 var state: MatchState = null
+var aiBrain: AIBrain = null
 
 var selectedCardIndex = -1
 
-var currentTurn: int = 0 # 0 = Player, 1 = AI
+var currentTurn: int = -1 # 0 = Player, 1 = AI, -1 = Neither
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Shouldn't happen if using normal scene flow, this is just for individual testing
 	if (Globals.playerDeck == null):
-		Globals.playerDeck = preload("res://resources/TestDeck.tres")
-		Globals.aiDeck = preload("res://resources/TestDeck.tres")
+		Globals.playerDeck = preload("res://resources/decks/Deck1-DC.tres")
+		Globals.aiDeck = preload("res://resources/decks/Deck1-DC.tres")
 	
 	state = MatchState.new(Globals.playerDeck, Globals.aiDeck)
+	aiBrain = AIBrain.new() # Default AI
 	
 	aiRows = [
 		%AIRows.get_child(0) as BattleRowView,
@@ -46,25 +48,36 @@ func _ready() -> void:
 	]
 	
 	passButton.pressed.connect(func(): passRound(state.player))
-	playerHand.cardSelected.connect(func(index: int): selectedCard.card = state.player.hand[index])
+	playerHand.cardSelected.connect(func(index: int): selectCard(0, index))
 	playerHand.cardDoubleSelected.connect(func(index: int): playCard(state.player, index))
 	
-	state.player.drawCards(10)
-	state.ai.drawCards(10)
+	passButton.disabled = true
+	selectedCard.card = null
+	
+	refreshViews()
+	
+	# Small animation for drawing cards
+	for i in 10:
+		state.player.drawCards(1)
+		state.ai.drawCards(1)
+		refreshViews()
+		await get_tree().create_timer(0.5).timeout
+	
+	await get_tree().create_timer(0.5).timeout
 	
 	currentTurn = randi_range(0, 1)
-	selectedCard.card = null
+	
 	afterAction()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		playerHand.selectedIndex = -1
-		selectedCard.card = null
+		deselectCard(0)
 
 func selectCard(playerIndex: int, cardIndex: int) -> void:
-	if playerIndex == 0:
+	if playerIndex == 0 and currentTurn == 0:
 		playerHand.selectedIndex = cardIndex
-	else:
+		selectedCard.card = state.player.hand[cardIndex] if cardIndex >= 0 else null
+	elif playerIndex == 1 and currentTurn == 1:
 		aiHand.selectedIndex = cardIndex
 
 func deselectCard(playerIndex: int) -> void:
@@ -72,11 +85,6 @@ func deselectCard(playerIndex: int) -> void:
 
 func playCard(player: PlayerState, cardIndex: int) -> void:
 	state.playCard(player, cardIndex)
-	
-	# Deselect both players cards
-	deselectCard(0)
-	deselectCard(1)
-	
 	afterAction()
 
 func passRound(player: PlayerState) -> void:
@@ -88,14 +96,26 @@ func afterAction() -> void:
 	
 	currentTurn = (currentTurn + 1) % 2 # Alternate between 0 and 1
 	
+	# Repeat turns if someone has passed until both have passed
+	if currentTurn == 0 and state.player.passed: currentTurn = 1
+	elif currentTurn == 1 and state.ai.passed: currentTurn = 0
+	
 	var playerActive: bool = !state.player.passed and currentTurn == 0
 	var aiActive: bool = !state.ai.passed and currentTurn == 1
+	
+	# Deselect both players cards
+	deselectCard(0)
+	deselectCard(1)
 	
 	passButton.disabled = !playerActive
 	playerHand.active = playerActive
 	aiHand.active = aiActive
+	selectedCard.card = null
 	
-	if state.player.passed and state.ai.passed:
+	refreshViews()
+	await get_tree().process_frame
+	
+	if state.isRoundOver():
 		currentTurn = -1 # Neither player's turn
 		print("End round")
 		return
@@ -103,14 +123,29 @@ func afterAction() -> void:
 	if currentTurn == 1:
 		processAITurn()
 
-func processAITurn() -> void:
-	# ToDo: Add actual AI logic here
-	await get_tree().create_timer(3).timeout
+# UI effects to go on top of picking the ai action
+func processAITurn(playerIndex: int = 1) -> void:
+	# Fake reaction time
+	await get_tree().create_timer(0.5).timeout
 	
-	if state.player.passed:
-		passRound(state.ai)
+	# Fake card selection to make it look like the ai is thinking about its decision
+	var me: PlayerState = state.getPlayer(playerIndex)
+	if !me.hand.is_empty():
+		var cardDecisionCount = randi_range(0, int(me.hand.size() * 0.5))
+		for i in cardDecisionCount:
+			selectCard(playerIndex, randi_range(0, me.hand.size() - 1))
+			await get_tree().create_timer(randf_range(0.5, 2)).timeout
+	
+	# Now find the actual card it will play
+	var action = aiBrain.getAction(state, playerIndex)
+	
+	if action == -1:
+		await get_tree().create_timer(randf_range(1, 2)).timeout
+		passRound(me)
 	else:
-		afterAction()
+		selectCard(playerIndex, action)
+		await get_tree().create_timer(randf_range(1, 2)).timeout
+		playCard(me, action)
 
 func refreshViews() -> void:
 	weatherCard.card = state.weather
@@ -121,7 +156,7 @@ func refreshViews() -> void:
 	playerDetails.strength = state.getTotalStrength(state.player)
 	playerDetails.passed = state.player.passed
 	playerDrawPile.count = state.player.drawPile.size()
-	playerDiscardPile.count = 0 # ToDo: Add discard pile
+	playerDiscardPile.count = state.player.discardPile.size()
 	
 	# AI
 	aiHand.cards = state.ai.hand
@@ -129,7 +164,7 @@ func refreshViews() -> void:
 	aiDetails.strength = state.getTotalStrength(state.ai)
 	aiDetails.passed = state.ai.passed
 	aiDrawPile.count = state.ai.drawPile.size()
-	aiDiscardPile.count = 0 # ToDo: Add discard pile
+	aiDiscardPile.count = state.ai.discardPile.size()
 	
 	# Battlefield
 	for i in 3:
@@ -140,3 +175,6 @@ func refreshViews() -> void:
 		var aiRow: int = aiRows[i].rowIndex
 		aiRows[i].totalStrength = state.getRowStrength(state.ai, aiRow)
 		aiRows[i].units = state.ai.getRow(aiRow)
+	
+	# Show the changes
+	await get_tree().process_frame

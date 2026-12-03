@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bwajk2oan3kf8"]
+
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_7ljjw"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_ofx50"]
+
+[resource]
+script = ExtResource("2_ofx50")
+name = "Earthquake"
+type = 1
+image = ExtResource("1_7ljjw")
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

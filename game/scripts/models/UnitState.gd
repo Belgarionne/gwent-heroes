@@ -9,3 +9,8 @@ func _init(card: CardData) -> void:
 
 func reset() -> void:
 	strength = data.strength
+
+func clone() -> UnitState:
+	var copy = UnitState.new(data)
+	copy.strength = strength
+	return copy

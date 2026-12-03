@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bh4nuiqqekxok"]
+
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_afd7g"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_tg7h8"]
+
+[resource]
+script = ExtResource("2_tg7h8")
+name = "Superman"
+image = ExtResource("1_afd7g")
+strength = 9
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

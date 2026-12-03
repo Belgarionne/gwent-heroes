@@ -71,12 +71,12 @@ func refresh() -> void:
 	if selected:
 		scale.x = 1.25
 		scale.y = 1.25
-		offset_transform_position.y = -16
+		offset_transform_enabled = true
 		z_index = 1
 	else:
 		scale.x = 1.0
 		scale.y = 1.0
-		offset_transform_position.y = 0
+		offset_transform_enabled = false
 		z_index = 0
 	
 	if flipped or card == null:
