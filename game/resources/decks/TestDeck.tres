@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DeckData" format=3 uid="uid://bc4c7h4q2pgta"]
+
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_7wka2"]
+[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/models/DeckData.gd" id="2_unliv"]
+
+[resource]
+script = ExtResource("2_unliv")
+cards = Array[ExtResource("1_7wka2")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://5r3un1whtcml"

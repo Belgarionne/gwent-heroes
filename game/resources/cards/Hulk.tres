@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://1mba6nevwukd"]
+
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_rqng2"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_ybbp8"]
+
+[resource]
+script = ExtResource("2_ybbp8")
+name = "The Hulk"
+image = ExtResource("1_rqng2")
+strength = 10
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

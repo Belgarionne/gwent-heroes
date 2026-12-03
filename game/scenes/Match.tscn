@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="4_lx5da"]
 [ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
-[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/TestWeather.tres" id="5_bt7kc"]
+[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/cards/TestWeather.tres" id="5_bt7kc"]
 [ext_resource type="PackedScene" uid="uid://bt40awvf1j0a8" path="res://scenes/views/CardPileView.tscn" id="5_lx5da"]
 [ext_resource type="PackedScene" uid="uid://bbkyhb5pfw8iw" path="res://scenes/views/CardHandView.tscn" id="8_bt7kc"]
 
@@ -343,9 +343,9 @@ offset_transform_enabled = false
 offset_transform_position = Vector2(0, -64)
 flipped = true
 
-[connection signal="resized" from="PlayerHand/@Control@28360" to="PlayerHand/@Control@28360" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@28361" to="PlayerHand/@Control@28361" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@28362" to="PlayerHand/@Control@28362" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@29390" to="AIHand/@Control@29390" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@29391" to="AIHand/@Control@29391" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@29392" to="AIHand/@Control@29392" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@44212" to="PlayerHand/@Control@44212" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@44213" to="PlayerHand/@Control@44213" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@44216" to="AIHand/@Control@44216" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@44217" to="AIHand/@Control@44217" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@44218" to="AIHand/@Control@44218" method="updateFonts"]

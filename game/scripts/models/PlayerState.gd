@@ -1,10 +1,12 @@
 class_name PlayerState extends RefCounted
 
 var name: String = "User"
+var deck: DeckData = null
 var wins: int = 0
 var passed: bool = false
 
 var drawPile: Array[CardData] = []
+var discardPile: Array[CardData] = []
 var hand: Array[CardData] = []
 
 # Split into multiple variables because Godot does not support 2d typed arrays
@@ -12,10 +14,30 @@ var frontRow: Array[UnitState] = []
 var middleRow: Array[UnitState] = []
 var backRow: Array[UnitState] = []
 
-func _init(deck: DeckData) -> void:
-	for card in deck.cards:
+func _init(data: DeckData = null) -> void:
+	if data == null: return
+	
+	self.deck = data
+	
+	for card in data.cards:
 		drawPile.append(card.duplicate())
 	drawPile.shuffle()
+
+func clone() -> PlayerState:
+	var copy = PlayerState.new()
+	
+	copy.deck = deck
+	copy.drawPile = drawPile.duplicate()
+	copy.hand = hand.duplicate()
+	copy.name = name
+	copy.wins = wins
+	copy.passed = passed
+	
+	for row in 3:
+		for unit: UnitState in getRow(row):
+			copy.getRow(row).append(unit.clone())
+	
+	return copy
 
 func getRow(index: int) -> Array[UnitState]:
 	if index == 0: return frontRow
@@ -40,3 +62,23 @@ func clearUnits() -> void:
 func drawCards(count: int = 1) -> void:
 	for i in count:
 		hand.append(drawPile.pop_back())
+
+func getTotalHandStrength() -> int:
+	var total: int = 0
+	
+	for card in hand:
+		if card.type == CardData.Type.UNIT:
+			total += card.strength
+	
+	return total
+
+func getAverageDeckStrength() -> float:
+	var total: float = 0.0
+	var count: int = 0
+	
+	for card in deck.cards:
+		if card.type == CardData.Type.UNIT:
+			total += card.strength
+			count += 1
+	
+	return total / max(count, 1)

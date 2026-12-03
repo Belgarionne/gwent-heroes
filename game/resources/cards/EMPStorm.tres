@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://buuubu6vp7qix"]
+
+[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_gkq3i"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_qsf6d"]
+
+[resource]
+script = ExtResource("2_qsf6d")
+name = "EMP Storm"
+type = 1
+image = ExtResource("1_gkq3i")
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

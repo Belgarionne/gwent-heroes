@@ -37,6 +37,8 @@ var cardView: PackedScene = preload("res://scenes/views/CardView.tscn")
 		refresh()
 
 func refreshSelected():
+	if not is_node_ready(): await ready
+	
 	for i in get_child_count():
 		var child: CardView = get_child(i)
 		child.selected = false
@@ -46,7 +48,11 @@ func refreshSelected():
 		selectedCard.selected = true
 
 func refreshOffset() -> void:
+	if not is_node_ready(): await ready
+	
 	offset_transform_enabled = !active
+	
+	if !active: selectedIndex = -1
 
 func refresh() -> void:
 	if not is_node_ready(): await ready
@@ -62,7 +68,12 @@ func refresh() -> void:
 		node.custom_minimum_size.y = cardHeight
 		node.custom_minimum_size.x = cardHeight * 0.7
 		
+		node.offset_transform_position.y *= sign(offset_transform_position.y)
+		
 		node.clicked.connect(func(): cardClicked(i))
+		
+		if i == selectedIndex:
+			node.selected = true
 		
 		add_child(node)
 
@@ -72,5 +83,4 @@ func cardClicked(index: int) -> void:
 	if index == selectedIndex:
 		cardDoubleSelected.emit(index)
 	else:
-		selectedIndex = index
 		cardSelected.emit(index)
