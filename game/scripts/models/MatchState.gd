@@ -68,9 +68,9 @@ func playCard(state: PlayerState, cardIndex: int) -> bool:
 	var card: CardData = state.hand[cardIndex]
 	
 	if card.type == CardData.Type.UNIT:
-		state.addUnit(card, card.row)
+		state.addUnit(card, max(card.row, 0))
 	elif card.type == CardData.Type.WEATHER:
-		weather = card.duplicate()
+		weather = card.duplicate() if card.row >= 0 else null
 	else:
 		print("Playing an unhandled card: " + str(card.name))
 	

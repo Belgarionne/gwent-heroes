@@ -1,7 +1,7 @@
 class_name CardData extends Resource
 
 enum Type { UNIT, WEATHER }
-enum Row { FRONT = 0, MIDDLE = 1, BACK = 2 }
+enum Row { NONE = -1, FRONT = 0, MIDDLE = 1, BACK = 2 }
 
 @export var name: String = "Card"
 @export var type: Type = Type.UNIT

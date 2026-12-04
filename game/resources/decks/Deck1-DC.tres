@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://yufgo66thqqy" path="res://resources/cards/Hawkeye.tres" id="9_xhn36"]
 [ext_resource type="Resource" uid="uid://eppx5c1qf8oa" path="res://resources/cards/DoctorStrange.tres" id="10_08kh5"]
 [ext_resource type="Resource" uid="uid://dpvr7uc38owfy" path="res://resources/cards/ProfessorX.tres" id="11_lu7bp"]
+[ext_resource type="Resource" uid="uid://c6wud4argwxps" path="res://resources/cards/ClearSkies.tres" id="12_c1jjc"]
 [ext_resource type="Resource" uid="uid://bwajk2oan3kf8" path="res://resources/cards/Earthquake.tres" id="12_t42na"]
 [ext_resource type="Resource" uid="uid://buuubu6vp7qix" path="res://resources/cards/EMPStorm.tres" id="13_4skcs"]
 [ext_resource type="Resource" uid="uid://bgviann6hetlr" path="res://resources/cards/Interference.tres" id="14_wn8tt"]
@@ -19,5 +20,5 @@
 [resource]
 script = ExtResource("15_kmdxt")
 name = "DC Focused Deck"
-cards = Array[ExtResource("1_wn8tt")]([ExtResource("2_c1jjc"), ExtResource("2_c1jjc"), ExtResource("2_c1jjc"), ExtResource("3_s6hsx"), ExtResource("3_s6hsx"), ExtResource("3_s6hsx"), ExtResource("4_jqq1w"), ExtResource("4_jqq1w"), ExtResource("4_jqq1w"), ExtResource("5_y2srn"), ExtResource("6_xgg4i"), ExtResource("7_pdrgk"), ExtResource("8_uqsm5"), ExtResource("9_xhn36"), ExtResource("10_08kh5"), ExtResource("11_lu7bp"), ExtResource("5_y2srn"), ExtResource("7_pdrgk"), ExtResource("7_pdrgk"), ExtResource("8_uqsm5"), ExtResource("6_xgg4i"), ExtResource("9_xhn36"), ExtResource("3_s6hsx"), ExtResource("12_t42na"), ExtResource("12_t42na"), ExtResource("12_t42na"), ExtResource("13_4skcs"), ExtResource("13_4skcs"), ExtResource("14_wn8tt"), ExtResource("14_wn8tt")])
+cards = Array[ExtResource("1_wn8tt")]([ExtResource("2_c1jjc"), ExtResource("2_c1jjc"), ExtResource("2_c1jjc"), ExtResource("3_s6hsx"), ExtResource("3_s6hsx"), ExtResource("3_s6hsx"), ExtResource("4_jqq1w"), ExtResource("4_jqq1w"), ExtResource("4_jqq1w"), ExtResource("5_y2srn"), ExtResource("6_xgg4i"), ExtResource("7_pdrgk"), ExtResource("8_uqsm5"), ExtResource("9_xhn36"), ExtResource("10_08kh5"), ExtResource("11_lu7bp"), ExtResource("5_y2srn"), ExtResource("7_pdrgk"), ExtResource("7_pdrgk"), ExtResource("12_c1jjc"), ExtResource("6_xgg4i"), ExtResource("12_c1jjc"), ExtResource("3_s6hsx"), ExtResource("12_t42na"), ExtResource("12_t42na"), ExtResource("12_t42na"), ExtResource("13_4skcs"), ExtResource("13_4skcs"), ExtResource("14_wn8tt"), ExtResource("14_wn8tt")])
 metadata/_custom_type_script = "uid://5r3un1whtcml"
