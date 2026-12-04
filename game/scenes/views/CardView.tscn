@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://cy7it7vua2ma6"]
 
 [ext_resource type="Script" uid="uid://c5sy02qdmasc4" path="res://scripts/views/CardView.gd" id="1_8lhvk"]
-[ext_resource type="Resource" uid="uid://dsgqq8ne3o7m8" path="res://resources/cards/TestUnit.tres" id="2_mdodn"]
+[ext_resource type="Resource" uid="uid://or7kf2n6jcw4" path="res://resources/cards/marksmen/IronMan.tres" id="2_gerfp"]
+[ext_resource type="Texture2D" uid="uid://cvcyv5owbeow2" path="res://art/ui/card-art-mask.png" id="3_gerfp"]
+[ext_resource type="Texture2D" uid="uid://paqcs8qefmef" path="res://art/ui/card-front.png" id="3_gftmm"]
 [ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="3_mdodn"]
-
-[sub_resource type="Gradient" id="Gradient_k6mhu"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_wy775"]
-gradient = SubResource("Gradient_k6mhu")
+[ext_resource type="Texture2D" uid="uid://dekarmyr2uqnk" path="res://art/ui/card-back.png" id="4_ebc1p"]
 
 [node name="CardView" type="Control" unique_id=129351331]
 custom_minimum_size = Vector2(105, 150)
@@ -22,7 +19,7 @@ size_flags_vertical = 4
 offset_transform_position = Vector2(0, -16)
 offset_transform_visual_only = false
 script = ExtResource("1_8lhvk")
-card = ExtResource("2_mdodn")
+card = ExtResource("2_gerfp")
 
 [node name="Front" type="Control" parent="." unique_id=1202595830]
 unique_name_in_owner = true
@@ -41,10 +38,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_wy775")
+texture = ExtResource("3_gftmm")
 expand_mode = 1
 
-[node name="Art" type="TextureRect" parent="Front" unique_id=433857747]
+[node name="ArtMask" type="TextureRect" parent="Front" unique_id=457797724]
+clip_children = 1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_gerfp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Art" type="TextureRect" parent="Front/ArtMask" unique_id=433857747]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 1
@@ -53,21 +63,25 @@ anchor_left = 0.1
 anchor_top = 0.18
 anchor_right = 0.9
 anchor_bottom = 0.74
+offset_left = 1.5
+offset_right = -1.5
+offset_bottom = -3.0
 texture = ExtResource("3_mdodn")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="NameLabel" type="Label" parent="Front" unique_id=2079844164]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 24)
+custom_minimum_size = Vector2(80, 20)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.08
+anchor_left = 0.080000006
 anchor_top = 0.8
 anchor_right = 0.92
-anchor_bottom = 0.96
+anchor_bottom = 0.931
+offset_bottom = 0.3500061
 theme_override_font_sizes/font_size = 10
-text = "TestUnit"
+text = "Iron Man"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -76,24 +90,30 @@ autowrap_mode = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1
-anchor_top = 0.04
-anchor_right = 0.3
-anchor_bottom = 0.16
+anchor_left = 0.076000005
+anchor_top = 0.040000003
+anchor_right = 0.21900001
+anchor_bottom = 0.14
+offset_left = 0.019999504
+offset_right = 0.0049991608
 theme_override_font_sizes/font_size = 10
-text = "20"
+text = "8"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TypeLabel" type="Label" parent="Front" unique_id=1823948858]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.04
-anchor_right = 0.9
-anchor_bottom = 0.16
+anchor_left = 0.286
+anchor_top = 0.047000002
+anchor_right = 0.88600004
+anchor_bottom = 0.14
+offset_left = -0.030000687
+offset_top = -0.05000019
+offset_right = -0.030006409
 theme_override_font_sizes/font_size = 10
-text = "Unit"
+text = "Marksman"
 horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
@@ -116,7 +136,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_wy775")
+texture = ExtResource("4_ebc1p")
 expand_mode = 1
 
 [connection signal="resized" from="." to="." method="updateFonts"]

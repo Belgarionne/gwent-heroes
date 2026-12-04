@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bx583nkgyrrb"]
+
+[ext_resource type="Texture2D" uid="uid://dd5h44rxh220w" path="res://art/cards/dc/robin.png" id="1_m6q6a"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_aysv1"]
+
+[resource]
+script = ExtResource("2_aysv1")
+name = "Robin"
+image = ExtResource("1_m6q6a")
+strength = 3
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

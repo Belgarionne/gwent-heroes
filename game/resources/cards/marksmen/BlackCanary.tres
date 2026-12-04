@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c02kbo08pgey7"]
+
+[ext_resource type="Texture2D" uid="uid://7s3j4skw2cmk" path="res://art/cards/dc/black-canary.png" id="1_8xkh0"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_h81u8"]
+
+[resource]
+script = ExtResource("2_h81u8")
+name = "Black Canary"
+image = ExtResource("1_8xkh0")
+strength = 5
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

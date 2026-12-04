@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cbnl5np0bela4"]
+
+[ext_resource type="Texture2D" uid="uid://bq85fankrb0gm" path="res://art/cards/marvel/scarlet-witch.png" id="1_eabpk"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_oyks8"]
+
+[resource]
+script = ExtResource("2_oyks8")
+name = "Scarlet Witch"
+image = ExtResource("1_eabpk")
+strength = 9
+row = 2
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

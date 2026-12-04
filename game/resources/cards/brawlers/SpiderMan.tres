@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bj7q5expo7j5c"]
+
+[ext_resource type="Texture2D" uid="uid://bw7jvilvsj87d" path="res://art/cards/marvel/spider-man.png" id="1_y7kkr"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_sd3b6"]
+
+[resource]
+script = ExtResource("2_sd3b6")
+name = "Spider Man"
+image = ExtResource("1_y7kkr")
+strength = 6
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

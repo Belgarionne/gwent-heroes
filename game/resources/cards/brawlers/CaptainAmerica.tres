@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dceimp37diiu3"]
+
+[ext_resource type="Texture2D" uid="uid://ck42fmlowffpw" path="res://art/cards/marvel/captain-america.png" id="1_nvwia"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_gpulv"]
+
+[resource]
+script = ExtResource("2_gpulv")
+name = "Cpt. America"
+image = ExtResource("1_nvwia")
+strength = 7
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

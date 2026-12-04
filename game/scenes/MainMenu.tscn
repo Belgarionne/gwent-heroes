@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uncmfgybn36i"]
 
 [ext_resource type="Script" uid="uid://r01vs0pk3fo6" path="res://scripts/controllers/MainMenu.gd" id="1_0ykhv"]
-[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_yqorp"]
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/ui/WoodTexture.jpg" id="1_yqorp"]
 
 [node name="Controller" type="Control" unique_id=1828978690]
 layout_mode = 3

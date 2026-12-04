@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cpoxu5aa7c6tf"]
+
+[ext_resource type="Texture2D" uid="uid://ca5r3fsqmp501" path="res://art/cards/dc/aquaman.png" id="1_8e0il"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_mg1li"]
+
+[resource]
+script = ExtResource("2_mg1li")
+name = "Aquaman"
+image = ExtResource("1_8e0il")
+strength = 7
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

@@ -1,14 +1,21 @@
 [gd_scene format=3 uid="uid://d0u5rofaqvvrd"]
 
 [ext_resource type="Script" uid="uid://diq6b08isbifs" path="res://scripts/controllers/DeckSelect.gd" id="1_4qqrg"]
-[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_slp7w"]
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/ui/WoodTexture.jpg" id="1_slp7w"]
 [ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/models/DeckData.gd" id="2_hafo7"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="2_u04p6"]
-[ext_resource type="Resource" uid="uid://bc4c7h4q2pgta" path="res://resources/decks/TestDeck.tres" id="3_44hdl"]
-[ext_resource type="Resource" uid="uid://dbfybqh3i78vt" path="res://resources/decks/Deck1-DC.tres" id="3_d5x5c"]
-[ext_resource type="Resource" uid="uid://cvke3rywdgdko" path="res://resources/decks/TestDeck2.tres" id="4_vx48x"]
+[ext_resource type="Resource" uid="uid://chskwqqeipqtv" path="res://resources/decks/Avengers.tres" id="3_gi2tb"]
+[ext_resource type="Resource" uid="uid://dwlfnrwy57c16" path="res://resources/decks/JusticeLeague.tres" id="4_6lmj4"]
 [ext_resource type="PackedScene" uid="uid://djg7rdpcwgrxp" path="res://scenes/views/DeckListView.tscn" id="5_44hdl"]
+[ext_resource type="Resource" uid="uid://dmkj3oy6r43jo" path="res://resources/decks/HeavyHitters.tres" id="5_u0lyl"]
 [ext_resource type="PackedScene" uid="uid://ds1g76rb02rrk" path="res://scenes/views/DeckCardsView.tscn" id="6_hb353"]
+[ext_resource type="Resource" uid="uid://b5jm5eaiompqj" path="res://resources/decks/WeatherControl.tres" id="6_p7ilv"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="10_pwtji"]
+
+[sub_resource type="Resource" id="Resource_ug5xs"]
+script = ExtResource("2_hafo7")
+cards = Array[ExtResource("10_pwtji")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://5r3un1whtcml"
 
 [node name="Controller" type="Control" unique_id=1480373134]
 layout_mode = 3
@@ -18,7 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qqrg")
-decks = Array[ExtResource("2_hafo7")]([ExtResource("3_d5x5c"), ExtResource("4_vx48x")])
+decks = Array[ExtResource("2_hafo7")]([ExtResource("3_gi2tb"), ExtResource("4_6lmj4"), ExtResource("5_u0lyl"), ExtResource("6_p7ilv")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=1104109011]
 layout_mode = 1
@@ -70,6 +77,7 @@ horizontal_alignment = 1
 [node name="DeckList" parent="MarginContainer/HBoxContainer/DeckContainer/MarginContainer/VBoxContainer" unique_id=2052880160 instance=ExtResource("5_44hdl")]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 auto_height = true
 
 [node name="CardsContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1977853557]
@@ -101,7 +109,7 @@ size_flags_vertical = 3
 [node name="CardGrid" parent="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=296682286 instance=ExtResource("6_hb353")]
 unique_name_in_owner = true
 layout_mode = 2
-deck = ExtResource("3_44hdl")
+deck = SubResource("Resource_ug5xs")
 
 [node name="RightPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=810225395]
 layout_mode = 2
@@ -135,32 +143,32 @@ layout_mode = 2
 text = "Continue To Match"
 
 [connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/CardView" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/CardView" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272970" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272970" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272971" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272971" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272972" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272972" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272973" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272973" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272974" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272974" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272975" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272975" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272976" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272976" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272977" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272977" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272978" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272978" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272979" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272979" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272980" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272980" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272981" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272981" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272982" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272982" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272983" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272983" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272984" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272984" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272985" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272985" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272986" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272986" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272987" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272987" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272988" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272988" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272989" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272989" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272990" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272990" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272991" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272991" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272992" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272992" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272993" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272993" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272994" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272994" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272995" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272995" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272996" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272996" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272997" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272997" method="updateFonts"]
-[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272998" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@272998" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380782" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380782" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380783" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380783" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380784" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380784" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380785" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380785" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380786" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380786" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380787" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380787" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380788" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380788" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380789" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380789" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380790" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380790" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380791" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380791" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380792" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380792" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380793" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380793" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380794" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380794" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380795" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380795" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380796" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380796" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380797" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380797" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380798" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380798" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380799" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380799" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380800" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380800" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380801" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380801" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380802" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380802" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380803" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380803" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380804" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380804" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380805" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380805" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380806" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380806" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380807" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380807" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380808" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380808" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380809" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380809" method="updateFonts"]
+[connection signal="resized" from="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380810" to="MarginContainer/HBoxContainer/CardsContainer/MarginContainer/VBoxContainer/CenterContainer/CardGrid/@Control@380810" method="updateFonts"]
