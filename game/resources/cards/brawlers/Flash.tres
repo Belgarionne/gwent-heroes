@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b4vbawarg36tq"]
+
+[ext_resource type="Texture2D" uid="uid://b14b7ojvrv5a5" path="res://art/cards/dc/flash.png" id="1_37wfg"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_ck44w"]
+
+[resource]
+script = ExtResource("2_ck44w")
+name = "Flash"
+image = ExtResource("1_37wfg")
+strength = 7
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

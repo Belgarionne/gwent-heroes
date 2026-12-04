@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DeckData" format=3 uid="uid://dwlfnrwy57c16"]
+
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_umbka"]
+[ext_resource type="Script" uid="uid://5r3un1whtcml" path="res://scripts/models/DeckData.gd" id="2_387r3"]
+[ext_resource type="Resource" uid="uid://bgxokw3lq8ey5" path="res://resources/cards/weather/Earthquake.tres" id="2_imcgf"]
+[ext_resource type="Resource" uid="uid://65qr4l2y0sk4" path="res://resources/cards/weather/Interference.tres" id="3_mcw7h"]
+[ext_resource type="Resource" uid="uid://dou1ne88y2twe" path="res://resources/cards/weather/ClearSkies.tres" id="4_o2wwc"]
+[ext_resource type="Resource" uid="uid://bh4nuiqqekxok" path="res://resources/cards/brawlers/Superman.tres" id="5_li8kb"]
+[ext_resource type="Resource" uid="uid://s83q78js4pcy" path="res://resources/cards/brawlers/Shazam.tres" id="6_bmjf6"]
+[ext_resource type="Resource" uid="uid://bue0ddj0a6i0q" path="res://resources/cards/brawlers/WonderWoman.tres" id="7_7j60f"]
+[ext_resource type="Resource" uid="uid://b4vbawarg36tq" path="res://resources/cards/brawlers/Flash.tres" id="8_cl4py"]
+[ext_resource type="Resource" uid="uid://cpoxu5aa7c6tf" path="res://resources/cards/marksmen/Aquaman.tres" id="9_c3p73"]
+[ext_resource type="Resource" uid="uid://cmmtdvouvq71s" path="res://resources/cards/tacticians/Zatanna.tres" id="10_f5dud"]
+[ext_resource type="Resource" uid="uid://ymlg8cbhfs7e" path="res://resources/cards/tacticians/Manhunter.tres" id="11_32roe"]
+[ext_resource type="Resource" uid="uid://cekhhlioh1ag6" path="res://resources/cards/brawlers/Batman.tres" id="12_f5dud"]
+[ext_resource type="Resource" uid="uid://6olfnqt8dso3" path="res://resources/cards/marksmen/GreenLantern.tres" id="13_32roe"]
+[ext_resource type="Resource" uid="uid://cpwdsavq6njmt" path="res://resources/cards/marksmen/Cyborg.tres" id="14_q0067"]
+[ext_resource type="Resource" uid="uid://c02kbo08pgey7" path="res://resources/cards/marksmen/BlackCanary.tres" id="15_bgnrp"]
+[ext_resource type="Resource" uid="uid://b5tbulhh2gomg" path="res://resources/cards/marksmen/GreenArrow.tres" id="16_pqo0j"]
+[ext_resource type="Resource" uid="uid://bav435wyo2n8h" path="res://resources/cards/tacticians/Oracle.tres" id="17_jguse"]
+[ext_resource type="Resource" uid="uid://dc7ijusdpm0u8" path="res://resources/cards/tacticians/Raven.tres" id="18_k0ery"]
+[ext_resource type="Resource" uid="uid://bx583nkgyrrb" path="res://resources/cards/brawlers/Robin.tres" id="19_fplo6"]
+
+[resource]
+script = ExtResource("2_387r3")
+name = "Justice League"
+cards = Array[ExtResource("1_umbka")]([ExtResource("2_imcgf"), ExtResource("3_mcw7h"), ExtResource("4_o2wwc"), ExtResource("5_li8kb"), ExtResource("6_bmjf6"), ExtResource("7_7j60f"), ExtResource("8_cl4py"), ExtResource("9_c3p73"), ExtResource("10_f5dud"), ExtResource("11_32roe"), ExtResource("12_f5dud"), ExtResource("12_f5dud"), ExtResource("12_f5dud"), ExtResource("13_32roe"), ExtResource("13_32roe"), ExtResource("13_32roe"), ExtResource("14_q0067"), ExtResource("14_q0067"), ExtResource("14_q0067"), ExtResource("15_bgnrp"), ExtResource("15_bgnrp"), ExtResource("15_bgnrp"), ExtResource("16_pqo0j"), ExtResource("16_pqo0j"), ExtResource("17_jguse"), ExtResource("17_jguse"), ExtResource("18_k0ery"), ExtResource("18_k0ery"), ExtResource("19_fplo6"), ExtResource("19_fplo6")])
+metadata/_custom_type_script = "uid://5r3un1whtcml"

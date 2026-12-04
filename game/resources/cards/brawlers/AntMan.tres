@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://yexw5d50weif"]
+
+[ext_resource type="Texture2D" uid="uid://cs43hpl3ugkvl" path="res://art/cards/marvel/ant-man.png" id="1_n5pdc"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_hvpa2"]
+
+[resource]
+script = ExtResource("2_hvpa2")
+name = "Ant Man"
+image = ExtResource("1_n5pdc")
+strength = 3
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

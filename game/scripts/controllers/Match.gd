@@ -25,8 +25,8 @@ var aiBrain: AIBrain = null
 func _ready() -> void:
 	# Shouldn't happen if using normal scene flow, this is just for individual testing
 	if (Globals.playerDeck == null):
-		Globals.playerDeck = preload("res://resources/decks/Deck1-DC.tres")
-		Globals.aiDeck = preload("res://resources/decks/Deck1-DC.tres")
+		Globals.playerDeck = preload("res://resources/decks/Avengers.tres")
+		Globals.aiDeck = preload("res://resources/decks/Avengers.tres")
 	
 	Globals.matchRecords.clear()
 	

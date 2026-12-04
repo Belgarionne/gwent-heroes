@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bav435wyo2n8h"]
+
+[ext_resource type="Texture2D" uid="uid://cwrl8pby4bwdl" path="res://art/cards/dc/oracle.png" id="1_00auw"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_hxo3h"]
+
+[resource]
+script = ExtResource("2_hxo3h")
+name = "Oracle"
+image = ExtResource("1_00auw")
+strength = 3
+row = 2
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

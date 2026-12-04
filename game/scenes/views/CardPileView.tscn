@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://bt40awvf1j0a8"]
 
 [ext_resource type="Script" uid="uid://be7l4p5733kyn" path="res://scripts/views/CardPileView.gd" id="1_570mb"]
-
-[sub_resource type="Gradient" id="Gradient_b168g"]
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_w73yc"]
-gradient = SubResource("Gradient_b168g")
+[ext_resource type="Texture2D" uid="uid://dekarmyr2uqnk" path="res://art/ui/card-back.png" id="2_u43n1"]
 
 [node name="CardPileView" type="Control" unique_id=1722191736]
 custom_minimum_size = Vector2(105, 150)
@@ -26,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_w73yc")
+texture = ExtResource("2_u43n1")
 expand_mode = 1
 
 [node name="Count" type="Label" parent="." unique_id=1697188443]

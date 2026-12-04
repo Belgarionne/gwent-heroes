@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://csx38r3orgsnq"]
+
+[ext_resource type="Texture2D" uid="uid://ryxjro42yqnj" path="res://art/cards/marvel/cyclops.png" id="1_tyuyl"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_c2isg"]
+
+[resource]
+script = ExtResource("2_c2isg")
+name = "Cyclops"
+image = ExtResource("1_tyuyl")
+strength = 6
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

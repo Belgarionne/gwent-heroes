@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://br7a1oytrbh81"]
+
+[ext_resource type="Texture2D" uid="uid://cq7lohsahj6ek" path="res://art/cards/marvel/black-widow.png" id="1_qxc7d"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_elqwj"]
+
+[resource]
+script = ExtResource("2_elqwj")
+name = "Black Widow"
+image = ExtResource("1_qxc7d")
+strength = 4
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

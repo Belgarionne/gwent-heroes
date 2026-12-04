@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://dhmj4er1g67rc"]
 
 [ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
-[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_x51o3"]
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/ui/WoodTexture.jpg" id="1_x51o3"]
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="4_lx5da"]
 [ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
-[ext_resource type="Resource" uid="uid://brsm1iuwah1xf" path="res://resources/cards/TestWeather.tres" id="5_bt7kc"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="5_bt7kc"]
 [ext_resource type="PackedScene" uid="uid://bt40awvf1j0a8" path="res://scenes/views/CardPileView.tscn" id="5_lx5da"]
 [ext_resource type="PackedScene" uid="uid://bbkyhb5pfw8iw" path="res://scenes/views/CardHandView.tscn" id="8_bt7kc"]
+
+[sub_resource type="Resource" id="Resource_qvw6d"]
+script = ExtResource("5_bt7kc")
+name = "TestWeather"
+type = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8kd5"]
 bg_color = Color(0.20392157, 0.101960786, 0.101960786, 0.6)
@@ -94,7 +100,7 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 300)
 layout_mode = 2
-card = ExtResource("5_bt7kc")
+card = SubResource("Resource_qvw6d")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1523998759]
 layout_mode = 2
@@ -348,10 +354,3 @@ grow_vertical = 0
 offset_transform_enabled = false
 offset_transform_position = Vector2(0, -64)
 flipped = true
-
-[connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@288036" to="PlayerHand/@Control@288036" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@288037" to="PlayerHand/@Control@288037" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@288040" to="AIHand/@Control@288040" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@288041" to="AIHand/@Control@288041" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@288042" to="AIHand/@Control@288042" method="updateFonts"]

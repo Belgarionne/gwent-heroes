@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://s83q78js4pcy"]
+
+[ext_resource type="Texture2D" uid="uid://bfiyubmil2p2t" path="res://art/cards/dc/shazam.png" id="1_25es3"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_b8s8d"]
+
+[resource]
+script = ExtResource("2_b8s8d")
+name = "Shazam"
+image = ExtResource("1_25es3")
+strength = 8
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

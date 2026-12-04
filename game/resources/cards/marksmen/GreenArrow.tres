@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b5tbulhh2gomg"]
+
+[ext_resource type="Texture2D" uid="uid://cg1pwnj7ow14m" path="res://art/cards/dc/green-arrow.png" id="1_wy20i"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_rhohc"]
+
+[resource]
+script = ExtResource("2_rhohc")
+name = "Green Arrow"
+image = ExtResource("1_wy20i")
+strength = 4
+row = 1
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

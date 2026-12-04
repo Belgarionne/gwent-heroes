@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ghgoxcu43dvu"]
 
-[ext_resource type="Texture2D" uid="uid://cmh564nywt68o" path="res://art/circle.png" id="1_lir8e"]
+[ext_resource type="Texture2D" uid="uid://cmh564nywt68o" path="res://art/ui/circle.png" id="1_lir8e"]
 [ext_resource type="Script" uid="uid://w7pu26r300gi" path="res://scripts/views/BattleRowView.gd" id="1_p8io0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wy775"]

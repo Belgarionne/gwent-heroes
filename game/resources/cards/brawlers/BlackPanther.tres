@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b8uh6tuh67236"]
+
+[ext_resource type="Texture2D" uid="uid://bm2xeatawo7fl" path="res://art/cards/marvel/black-panther.png" id="1_hunr4"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_d75w6"]
+
+[resource]
+script = ExtResource("2_d75w6")
+name = "Black Panther"
+image = ExtResource("1_hunr4")
+strength = 7
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

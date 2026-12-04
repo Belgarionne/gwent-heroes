@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bue0ddj0a6i0q"]
+
+[ext_resource type="Texture2D" uid="uid://4c30wmruehi8" path="res://art/cards/dc/wonder-woman.png" id="1_e51pq"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_ya4xi"]
+
+[resource]
+script = ExtResource("2_ya4xi")
+name = "Wonder Woman"
+image = ExtResource("1_e51pq")
+strength = 8
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

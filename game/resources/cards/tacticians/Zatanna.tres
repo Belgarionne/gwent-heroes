@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cmmtdvouvq71s"]
+
+[ext_resource type="Texture2D" uid="uid://baavxu4fcjs0q" path="res://art/cards/dc/zatanna.png" id="1_f68cv"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_lj2rd"]
+
+[resource]
+script = ExtResource("2_lj2rd")
+name = "Zatanna"
+image = ExtResource("1_f68cv")
+strength = 7
+row = 2
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

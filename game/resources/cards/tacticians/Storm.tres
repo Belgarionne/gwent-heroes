@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dlxafag4c3xea"]
+
+[ext_resource type="Texture2D" uid="uid://b6cc6on6ggh26" path="res://art/cards/marvel/storm.png" id="1_obs0g"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_564xj"]
+
+[resource]
+script = ExtResource("2_564xj")
+name = "Storm"
+image = ExtResource("1_obs0g")
+strength = 6
+row = 2
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"
