@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxufmkh2tev82"]
 
-[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="1_72i1e"]
 [ext_resource type="Script" uid="uid://boeopat6tjb0d" path="res://scripts/views/UnitView.gd" id="1_gq1b5"]
+[ext_resource type="Texture2D" uid="uid://0412jw0unc8x" path="res://art/cards/marvel/iron-man.png" id="2_gq1b5"]
 
 [sub_resource type="Gradient" id="Gradient_72i1e"]
 colors = PackedColorArray(0.2, 0.2, 0.2, 1, 0.2, 0.2, 0.2, 1)
@@ -40,7 +40,7 @@ offset_right = -4.0
 offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_72i1e")
+texture = ExtResource("2_gq1b5")
 expand_mode = 1
 stretch_mode = 6
 

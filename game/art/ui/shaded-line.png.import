@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7eb4xs2j82r8"
-path="res://.godot/imported/pixel-knight.png-e815605505f27177bd2d5c31ed26a264.ctex"
+uid="uid://b3oenuww141pc"
+path="res://.godot/imported/shaded-line.png-3cb22b02b9f6fc8ed167fe0235a82d89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pixel-knight.png"
-dest_files=["res://.godot/imported/pixel-knight.png-e815605505f27177bd2d5c31ed26a264.ctex"]
+source_file="res://art/ui/shaded-line.png"
+dest_files=["res://.godot/imported/shaded-line.png-3cb22b02b9f6fc8ed167fe0235a82d89.ctex"]
 
 [params]
 
