@@ -30,6 +30,8 @@ func _ready() -> void:
 		Globals.playerDeck = preload("res://resources/decks/Deck1-DC.tres")
 		Globals.aiDeck = preload("res://resources/decks/Deck1-DC.tres")
 	
+	Globals.matchRecords.clear()
+	
 	state = MatchState.new(Globals.playerDeck, Globals.aiDeck)
 	aiBrain = AIBrain.new() # Default AI
 	
@@ -110,14 +112,13 @@ func afterAction() -> void:
 	
 	# End the round
 	if state.isRoundOver():
+		await get_tree().create_timer(1.5).timeout
 		state.resolveRound(state.getRoundWinner())
-		await get_tree().create_timer(2).timeout
+		refreshViews()
+		await get_tree().create_timer(1).timeout
 		
 		if state.isMatchOver():
-			refreshViews()
-			
-			# ToDo: Display match results here
-			print("Match ended...")
+			get_tree().change_scene_to_file("res://scenes/MatchResult.tscn")
 			return
 		
 		state.reset()
