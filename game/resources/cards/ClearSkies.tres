@@ -9,4 +9,5 @@ name = "Clear Skies"
 type = 1
 description = "ToDo"
 image = ExtResource("1_fu346")
+row = -1
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

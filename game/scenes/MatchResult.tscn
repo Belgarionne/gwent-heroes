@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bttfuymkw5vc2"]
+
+[ext_resource type="Script" uid="uid://cw16hjjyq17am" path="res://scripts/controllers/MatchResult.gd" id="1_4fnf1"]
+[ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/WoodTexture.jpg" id="1_je6q0"]
+[ext_resource type="PackedScene" uid="uid://xhrf0uifbhpy" path="res://scenes/views/MatchScoreView.tscn" id="2_poyf0"]
+
+[node name="MatchResult" type="Control" unique_id=1952166235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4fnf1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1990400338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_je6q0")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2081473841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=77489973]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/PanelContainer" unique_id=1481771101]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 100
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/PanelContainer" unique_id=853422307]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/CenterContainer" unique_id=232140472]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer" unique_id=1828390240]
+custom_minimum_size = Vector2(700, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Header" unique_id=805337381]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "Player"
+vertical_alignment = 1
+
+[node name="AILabel" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Header" unique_id=509185047]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "AI"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rounds" type="VBoxContainer" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer" unique_id=710992562]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Round1" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Rounds" unique_id=1301921354 instance=ExtResource("2_poyf0")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+scores = Array[int]([1, 0])
+playerScore = 1
+aiScore = 0
+
+[node name="Round2" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Rounds" unique_id=1023079879 instance=ExtResource("2_poyf0")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+scores = Array[int]([10, 99])
+playerScore = 10
+aiScore = 99
+
+[node name="Round3" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Rounds" unique_id=172523730 instance=ExtResource("2_poyf0")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+scores = Array[int]([1, 0])
+playerScore = 1
+aiScore = 0
+
+[node name="BottomButtons" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1319275132]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -32)
+offset_transform_visual_only = false
+theme_override_constants/separation = 128
+alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/PanelContainer/BottomButtons" unique_id=356281110]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="RematchButton" type="Button" parent="MarginContainer/PanelContainer/BottomButtons" unique_id=1188496940]
+custom_minimum_size = Vector2(256, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "Rematch"
+
+[connection signal="pressed" from="MarginContainer/PanelContainer/BottomButtons/MainMenuButton" to="." method="returnToMainMenu"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/BottomButtons/RematchButton" to="." method="rematch"]

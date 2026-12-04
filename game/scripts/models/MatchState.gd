@@ -68,9 +68,9 @@ func playCard(state: PlayerState, cardIndex: int) -> bool:
 	var card: CardData = state.hand[cardIndex]
 	
 	if card.type == CardData.Type.UNIT:
-		state.addUnit(card, card.row)
+		state.addUnit(card, max(card.row, 0))
 	elif card.type == CardData.Type.WEATHER:
-		weather = card.duplicate()
+		weather = card.duplicate() if card.row >= 0 else null
 	else:
 		print("Playing an unhandled card: " + str(card.name))
 	
@@ -97,11 +97,7 @@ func getRoundWinner() -> int:
 	var lead = getTotalStrength(player) - getTotalStrength(ai)
 	if lead > 0: return 0
 	elif lead < 0: return 1
-	
-	# Tied strength
-	if ai.hand.size() > player.hand.size(): return 1
-	
-	return 0 # Default if both hands are the same, player wins
+	else: return -1 # Draw (both players win)
 
 func reset() -> void:
 	for row in 3:
@@ -119,7 +115,13 @@ func reset() -> void:
 	recalculateUnitStrengths(ai)
 
 func resolveRound(winner: int) -> void:
-	getPlayer(winner).wins += 1
+	if winner < 0:
+		player.wins = min(player.wins + 1, 2)
+		ai.wins = min(ai.wins + 1, 2)
+	else:
+		getPlayer(winner).wins += 1
+	
+	Globals.matchRecords.append([getTotalStrength(player), getTotalStrength(ai)])
 
 # -1 simulates passing, positive or 0 values simulate playing that card
 func simulateAction(action: int, playerIndex: int = 1) -> MatchState:

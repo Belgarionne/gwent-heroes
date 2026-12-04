@@ -63,7 +63,7 @@ func clearUnits() -> void:
 		getRow(i).clear()
 
 func drawCards(count: int = 1) -> void:
-	for i in count:
+	for i in min(count, drawPile.size()):
 		hand.append(drawPile.pop_back())
 
 func getTotalHandStrength() -> int:
