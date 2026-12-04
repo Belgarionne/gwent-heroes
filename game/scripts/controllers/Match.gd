@@ -21,8 +21,6 @@ var playerRows: Array[BattleRowView]
 var state: MatchState = null
 var aiBrain: AIBrain = null
 
-var selectedCardIndex = -1
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Shouldn't happen if using normal scene flow, this is just for individual testing
@@ -47,6 +45,10 @@ func _ready() -> void:
 		%PlayerRows.get_child(2) as BattleRowView
 	]
 	
+	for row in 3:
+		playerRows[row].unitSelected.connect(selectUnit)
+		aiRows[row].unitSelected.connect(selectUnit)
+	
 	passButton.pressed.connect(func(): passRound(state.player))
 	playerHand.cardSelected.connect(func(index: int): selectCard(0, index))
 	playerHand.cardDoubleSelected.connect(func(index: int): playCard(state.player, index))
@@ -55,6 +57,8 @@ func _ready() -> void:
 	selectedCard.card = null
 	
 	refreshViews()
+	
+	state.turn = -1
 	
 	# Small animation for drawing cards
 	for i in 10:
@@ -73,10 +77,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		deselectCard(0)
 
+func selectUnit(unit: UnitState) -> void:
+	deselectCard(0)
+	selectedCard.card = unit.data
+
 func selectCard(playerIndex: int, cardIndex: int) -> void:
 	if playerIndex == 0 and state.turn == 0:
 		playerHand.selectedIndex = cardIndex
-		selectedCard.card = state.player.hand[cardIndex] if cardIndex >= 0 else null
+		
+		if playerHand.selectedIndex >= 0:
+			selectedCard.card = state.player.hand[cardIndex] if cardIndex >= 0 else null
+		
+		var row: int = state.player.hand[cardIndex].row if cardIndex >= 0 and state.player.hand[cardIndex].type == CardData.Type.UNIT else -1
+		setRowHighlight(row)
+	
 	elif playerIndex == 1 and state.turn == 1:
 		aiHand.selectedIndex = cardIndex
 
@@ -94,14 +108,14 @@ func passRound(player: PlayerState) -> void:
 func afterAction() -> void:
 	refreshViews()
 	
+	# Deselect both players cards
+	deselectCard(0)
+	deselectCard(1)
+	
 	state.advanceTurn()
 	
 	var playerActive: bool = !state.player.isOut() and state.turn == 0
 	var aiActive: bool = !state.ai.isOut() and state.turn == 1
-	
-	# Deselect both players cards
-	deselectCard(0)
-	deselectCard(1)
 	
 	passButton.disabled = !playerActive
 	playerHand.active = playerActive
@@ -152,6 +166,13 @@ func processAITurn(playerIndex: int = 1) -> void:
 		selectCard(playerIndex, action)
 		await get_tree().create_timer(1.5).timeout
 		playCard(me, action)
+
+func setRowHighlight(index: int) -> void:
+	for row in playerRows:
+		row.highlighted = false
+	
+	if index >= 0:
+		playerRows[index].highlighted = true
 
 func refreshViews() -> void:
 	weatherCard.card = state.weather

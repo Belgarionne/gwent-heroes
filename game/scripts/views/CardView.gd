@@ -93,7 +93,14 @@ func refresh() -> void:
 	if (card.type == CardData.Type.UNIT):
 		strLbl.visible = true
 		strLbl.text = str(card.strength)
-		typeLbl.text = "Unit"
+		
+		if card.row == 0:
+			typeLbl.text = "Brawler"
+		elif card.row == 1:
+			typeLbl.text = "Marksman"
+		elif card.row == 2:
+			typeLbl.text = "Tactician"
+		
 	elif (card.type == CardData.Type.WEATHER):
 		strLbl.visible = false
 		typeLbl.text = "Weather"
