@@ -23,8 +23,6 @@ var aiBrain: AIBrain = null
 
 var selectedCardIndex = -1
 
-var currentTurn: int = -1 # 0 = Player, 1 = AI, -1 = Neither
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Shouldn't happen if using normal scene flow, this is just for individual testing
@@ -65,7 +63,7 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(0.5).timeout
 	
-	currentTurn = randi_range(0, 1)
+	state.turn = randi_range(0, 1)
 	
 	afterAction()
 
@@ -74,10 +72,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		deselectCard(0)
 
 func selectCard(playerIndex: int, cardIndex: int) -> void:
-	if playerIndex == 0 and currentTurn == 0:
+	if playerIndex == 0 and state.turn == 0:
 		playerHand.selectedIndex = cardIndex
 		selectedCard.card = state.player.hand[cardIndex] if cardIndex >= 0 else null
-	elif playerIndex == 1 and currentTurn == 1:
+	elif playerIndex == 1 and state.turn == 1:
 		aiHand.selectedIndex = cardIndex
 
 func deselectCard(playerIndex: int) -> void:
@@ -94,14 +92,10 @@ func passRound(player: PlayerState) -> void:
 func afterAction() -> void:
 	refreshViews()
 	
-	currentTurn = (currentTurn + 1) % 2 # Alternate between 0 and 1
+	state.advanceTurn()
 	
-	# Repeat turns if someone has passed until both have passed
-	if currentTurn == 0 and state.player.passed: currentTurn = 1
-	elif currentTurn == 1 and state.ai.passed: currentTurn = 0
-	
-	var playerActive: bool = !state.player.passed and currentTurn == 0
-	var aiActive: bool = !state.ai.passed and currentTurn == 1
+	var playerActive: bool = !state.player.isOut() and state.turn == 0
+	var aiActive: bool = !state.ai.isOut() and state.turn == 1
 	
 	# Deselect both players cards
 	deselectCard(0)
@@ -113,14 +107,25 @@ func afterAction() -> void:
 	selectedCard.card = null
 	
 	refreshViews()
-	await get_tree().process_frame
 	
+	# End the round
 	if state.isRoundOver():
-		currentTurn = -1 # Neither player's turn
-		print("End round")
+		state.resolveRound(state.getRoundWinner())
+		await get_tree().create_timer(2).timeout
+		
+		if state.isMatchOver():
+			refreshViews()
+			
+			# ToDo: Display match results here
+			print("Match ended...")
+			return
+		
+		state.reset()
+		
+		afterAction()
 		return
 	
-	if currentTurn == 1:
+	if state.turn == 1:
 		processAITurn()
 
 # UI effects to go on top of picking the ai action
@@ -134,17 +139,17 @@ func processAITurn(playerIndex: int = 1) -> void:
 		var cardDecisionCount = randi_range(0, int(me.hand.size() * 0.5))
 		for i in cardDecisionCount:
 			selectCard(playerIndex, randi_range(0, me.hand.size() - 1))
-			await get_tree().create_timer(randf_range(0.5, 2)).timeout
+			await get_tree().create_timer(randf_range(0.5, 1.5)).timeout
 	
 	# Now find the actual card it will play
 	var action = aiBrain.getAction(state, playerIndex)
 	
 	if action == -1:
-		await get_tree().create_timer(randf_range(1, 2)).timeout
+		await get_tree().create_timer(0.5).timeout
 		passRound(me)
 	else:
 		selectCard(playerIndex, action)
-		await get_tree().create_timer(randf_range(1, 2)).timeout
+		await get_tree().create_timer(1.5).timeout
 		playCard(me, action)
 
 func refreshViews() -> void:

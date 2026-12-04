@@ -4,7 +4,7 @@ var roundValue: float = 30.0
 var cardValue: float = 4.0
 var maxLead: float = 10.0
 var spendRatio: float = 0.5
-var scoreNoise: float = 0.75
+var scoreNoise: float = 0.5
 
 func getAction(state: MatchState, playerIndex: int = 1) -> int:
 	var hand: Array[CardData] = state.getPlayer(playerIndex).hand
@@ -16,7 +16,7 @@ func getAction(state: MatchState, playerIndex: int = 1) -> int:
 	# Calculate a score for each card in the hand and choose the best one
 	for i in hand.size():
 		var simScore: float = evaluateState(state.simulateAction(i, playerIndex), playerIndex)
-		simScore *= randf_range(-scoreNoise, scoreNoise) # Add some randomness to decisions
+		simScore += randf_range(-scoreNoise, scoreNoise) * roundValue # Add some randomness to decisions
 		
 		if simScore > bestScore:
 			bestScore = simScore
@@ -30,17 +30,17 @@ func evaluateState(state: MatchState, myIndex: int) -> float:
 	var foe: PlayerState = state.getPlayer(foeIndex)
 	
 	var lead: int = state.getTotalStrength(me) - state.getTotalStrength(foe)
+	var handEcomomy: float = cardValue * (me.hand.size() - foe.hand.size())
 	
 	# Round ended, highest lead is guaranteed to win
-	if me.passed and foe.passed:
-		var result: float = 1.0 if lead > 0 else 0.0
-		return roundValue * result + cardValue * (me.hand.size() - foe.hand.size())
+	if state.isRoundOver():
+		var won = state.getRoundWinner() == myIndex
+		return roundValue * (1.0 if won else 0.0) + handEcomomy
 	
-	# Otherwise, guess how much foe will play based on deck strength average
-	var foePotential: float = foe.hand.size() * foe.getAverageDeckStrength() * spendRatio if !foe.passed else 0.0
-	var projected: float = lead - foePotential
+	var projected: float = lead
+	if me.passed and !foe.passed:
+		projected -= foe.hand.size() * foe.getAverageDeckStrength() * spendRatio
 	
-	var winChance: float = clampf(0.5 + projected / (2.0 * maxLead), 0.0, 1.0)
-	var handEcomomy: float = cardValue * (me.hand.size() - foe.hand.size())
+	var winChance = 1.0 / (1.0 + exp(-projected / maxLead))
 	
 	return roundValue * winChance + handEcomomy

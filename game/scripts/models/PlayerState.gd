@@ -47,6 +47,9 @@ func getRow(index: int) -> Array[UnitState]:
 		push_error("Accessing out of bounds row: %d on playerState (name): %s", index, name)
 		return []
 
+func isOut() -> bool:
+	return passed
+
 func addUnit(data: CardData, row: int) -> void:
 	if data.type != CardData.Type.UNIT:
 		printerr("Cannot add a unit with data from a card that isn't a unit!")

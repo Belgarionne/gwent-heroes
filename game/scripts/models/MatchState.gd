@@ -4,6 +4,8 @@ var player: PlayerState
 var ai: PlayerState
 var weather: CardData = null
 
+var turn: int = 0
+
 func _init(playerDeck: DeckData = null, aiDeck: DeckData = null) -> void:
 	player = PlayerState.new(playerDeck)
 	ai = PlayerState.new(aiDeck)
@@ -51,10 +53,10 @@ func recalculateUnitStrengths(state: PlayerState) -> void:
 			row[unitIndex].strength = getUnitStrength(state, rowIndex, unitIndex)
 
 func isRoundOver() -> bool:
-	return ai.passed and player.passed
+	return ai.isOut() and player.isOut()
 
 func isMatchOver() -> bool:
-	return isRoundOver() and (ai.wins >= 2 or player.wins >= 2)
+	return player.wins >= 2 or ai.wins >= 2
 
 func passRound(state: PlayerState) -> bool:
 	if state.passed: return false
@@ -78,7 +80,46 @@ func playCard(state: PlayerState, cardIndex: int) -> bool:
 	recalculateUnitStrengths(player)
 	recalculateUnitStrengths(ai)
 	
+	if state.hand.is_empty():
+		state.passed = true
+	
 	return true
+
+func advanceTurn() -> void:
+	if isRoundOver(): return
+	
+	# Doesn't switch if other player is out
+	var next = 1 - turn
+	if !getPlayer(next).isOut():
+		turn = next
+
+func getRoundWinner() -> int:
+	var lead = getTotalStrength(player) - getTotalStrength(ai)
+	if lead > 0: return 0
+	elif lead < 0: return 1
+	
+	# Tied strength
+	if ai.hand.size() > player.hand.size(): return 1
+	
+	return 0 # Default if both hands are the same, player wins
+
+func reset() -> void:
+	for row in 3:
+		player.getRow(row).clear()
+		ai.getRow(row).clear()
+	
+	weather = null
+	
+	player.passed = player.hand.is_empty()
+	ai.passed = ai.hand.is_empty()
+	
+	turn = randi_range(0, 1)
+	
+	recalculateUnitStrengths(player)
+	recalculateUnitStrengths(ai)
+
+func resolveRound(winner: int) -> void:
+	getPlayer(winner).wins += 1
 
 # -1 simulates passing, positive or 0 values simulate playing that card
 func simulateAction(action: int, playerIndex: int = 1) -> MatchState:
