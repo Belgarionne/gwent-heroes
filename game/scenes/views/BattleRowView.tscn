@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cmh564nywt68o" path="res://art/circle.png" id="1_lir8e"]
 [ext_resource type="Script" uid="uid://w7pu26r300gi" path="res://scripts/views/BattleRowView.gd" id="1_p8io0"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wy775"]
+bg_color = Color(0.78431374, 0.78431374, 1, 0.19607843)
+
 [node name="BattleRowView" type="Control" unique_id=118687514]
 custom_minimum_size = Vector2(256, 100)
 layout_mode = 3
@@ -12,10 +15,10 @@ offset_bottom = 64.0
 size_flags_vertical = 0
 mouse_filter = 1
 script = ExtResource("1_p8io0")
+highlighted = null
 totalStrength = 1
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=808782992]
-unique_name_in_owner = true
+[node name="Background" type="PanelContainer" parent="." unique_id=808782992]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -24,18 +27,23 @@ offset_left = 50.0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1151448861]
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=1151448861]
 layout_mode = 2
 theme_override_constants/margin_left = 58
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="UnitBox" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=37669385]
+[node name="UnitBox" type="HBoxContainer" parent="Background/MarginContainer" unique_id=37669385]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
+
+[node name="Overlay" type="Panel" parent="Background" unique_id=2076274575]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wy775")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=292626078]
 custom_minimum_size = Vector2(100, 100)

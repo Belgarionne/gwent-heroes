@@ -1,5 +1,7 @@
 @tool
-extends Control
+class_name UnitView extends Control
+
+signal clicked()
 
 var unit: UnitState:
 	get: return unit
@@ -9,6 +11,11 @@ var unit: UnitState:
 
 @onready var art: TextureRect = %Art
 @onready var strengthLbl: Label = %Strength
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		clicked.emit()
+		accept_event()
 
 func refresh() -> void:
 	if not is_node_ready(): await ready
