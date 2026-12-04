@@ -344,8 +344,8 @@ offset_transform_position = Vector2(0, -64)
 flipped = true
 
 [connection signal="resized" from="PlayerHand/CardView" to="PlayerHand/CardView" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@44212" to="PlayerHand/@Control@44212" method="updateFonts"]
-[connection signal="resized" from="PlayerHand/@Control@44213" to="PlayerHand/@Control@44213" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@44216" to="AIHand/@Control@44216" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@44217" to="AIHand/@Control@44217" method="updateFonts"]
-[connection signal="resized" from="AIHand/@Control@44218" to="AIHand/@Control@44218" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@19818" to="PlayerHand/@Control@19818" method="updateFonts"]
+[connection signal="resized" from="PlayerHand/@Control@19819" to="PlayerHand/@Control@19819" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@24786" to="AIHand/@Control@24786" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@24787" to="AIHand/@Control@24787" method="updateFonts"]
+[connection signal="resized" from="AIHand/@Control@24788" to="AIHand/@Control@24788" method="updateFonts"]
