@@ -9,9 +9,6 @@ anchors_preset = 0
 offset_right = 256.0
 size_flags_horizontal = 3
 script = ExtResource("1_r1h7k")
-scores = Array[int]([2, 1])
-playerScore = 2
-aiScore = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1958114958]
 layout_mode = 1
@@ -25,19 +22,19 @@ alignment = 1
 
 [node name="Score1" type="Label" parent="HBoxContainer" unique_id=1013569597]
 unique_name_in_owner = true
-modulate = Color(0, 1, 0, 1)
+modulate = Color(0.827451, 0.827451, 0.827451, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 64
-text = "2"
+text = "0"
 vertical_alignment = 1
 
 [node name="Score2" type="Label" parent="HBoxContainer" unique_id=321235787]
 unique_name_in_owner = true
-modulate = Color(1, 0, 0, 1)
+modulate = Color(0.827451, 0.827451, 0.827451, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 64
-text = "1"
+text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1

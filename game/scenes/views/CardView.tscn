@@ -4,8 +4,8 @@
 [ext_resource type="Resource" uid="uid://or7kf2n6jcw4" path="res://resources/cards/marksmen/IronMan.tres" id="2_gerfp"]
 [ext_resource type="Texture2D" uid="uid://cvcyv5owbeow2" path="res://art/ui/card-art-mask.png" id="3_gerfp"]
 [ext_resource type="Texture2D" uid="uid://paqcs8qefmef" path="res://art/ui/card-front.png" id="3_gftmm"]
-[ext_resource type="Texture2D" uid="uid://b7eb4xs2j82r8" path="res://art/pixel-knight.png" id="3_mdodn"]
 [ext_resource type="Texture2D" uid="uid://dekarmyr2uqnk" path="res://art/ui/card-back.png" id="4_ebc1p"]
+[ext_resource type="Texture2D" uid="uid://0412jw0unc8x" path="res://art/cards/marvel/iron-man.png" id="5_gerfp"]
 
 [node name="CardView" type="Control" unique_id=129351331]
 custom_minimum_size = Vector2(105, 150)
@@ -66,7 +66,7 @@ anchor_bottom = 0.74
 offset_left = 1.5
 offset_right = -1.5
 offset_bottom = -3.0
-texture = ExtResource("3_mdodn")
+texture = ExtResource("5_gerfp")
 expand_mode = 1
 stretch_mode = 6
 

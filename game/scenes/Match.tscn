@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://o5e0mwk3grwo" path="res://scripts/controllers/Match.gd" id="1_d2rnv"]
 [ext_resource type="Texture2D" uid="uid://bl4k3x8fkm3oe" path="res://art/ui/WoodTexture.jpg" id="1_x51o3"]
+[ext_resource type="Texture2D" uid="uid://b3oenuww141pc" path="res://art/ui/shaded-line.png" id="3_qvw6d"]
 [ext_resource type="PackedScene" uid="uid://cbwl05b6woocq" path="res://scenes/views/PlayerDetails.tscn" id="3_tte12"]
 [ext_resource type="PackedScene" uid="uid://cy7it7vua2ma6" path="res://scenes/views/CardView.tscn" id="4_lx5da"]
 [ext_resource type="PackedScene" uid="uid://ghgoxcu43dvu" path="res://scenes/views/BattleRowView.tscn" id="4_y3yhn"]
@@ -27,10 +28,6 @@ bg_color = Color(0.4392157, 0.21960784, 0.21960784, 0.6)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tf1p"]
 bg_color = Color(0.20392157, 0.101960786, 0.101960786, 0.3019608)
 
-[sub_resource type="Gradient" id="Gradient_d2rnv"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0.35, 0.35, 0.35, 1, 0.75, 0.75, 0.75, 1, 0.35, 0.35, 0.35, 1)
-
 [node name="Match" type="Control" unique_id=279543502]
 layout_mode = 3
 anchors_preset = 15
@@ -51,6 +48,24 @@ grow_vertical = 2
 texture = ExtResource("1_x51o3")
 expand_mode = 2
 stretch_mode = 6
+
+[node name="CenterLine" type="TextureRect" parent="." unique_id=959879313]
+custom_minimum_size = Vector2(1232, 10)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -5.0
+offset_right = 600.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_qvw6d")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Board" type="MarginContainer" parent="." unique_id=1902064230]
 layout_mode = 1
@@ -157,27 +172,14 @@ alignment = 2
 
 [node name="AIRow3" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=704208422 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
 rowIndex = 2
-totalStrength = 0
 
 [node name="AIRow2" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=1803808156 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
 rowIndex = 1
-totalStrength = 0
 
 [node name="AIRow1" parent="Board/HBoxContainer/CenterPanel/AIBattlefield/AIRows" unique_id=118687514 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
-totalStrength = 0
-
-[node name="Line2D" type="Line2D" parent="Board/HBoxContainer/CenterPanel" unique_id=1389660808]
-points = PackedVector2Array(-16, 508, 597.5, 508, 1211, 508)
-gradient = SubResource("Gradient_d2rnv")
-joint_mode = 2
-begin_cap_mode = 2
-end_cap_mode = 2
 
 [node name="PlayerBattlefield" type="MarginContainer" parent="Board/HBoxContainer/CenterPanel" unique_id=2047648964]
 layout_mode = 2
@@ -191,20 +193,14 @@ theme_override_constants/separation = 8
 
 [node name="PlayerRow1" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=803647463 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
-totalStrength = 0
 
 [node name="PlayerRow2" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=1732827960 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
 rowIndex = 1
-totalStrength = 0
 
 [node name="PlayerRow3" parent="Board/HBoxContainer/CenterPanel/PlayerBattlefield/PlayerRows" unique_id=1712244858 instance=ExtResource("4_y3yhn")]
 layout_mode = 2
-highlighted = false
 rowIndex = 2
-totalStrength = 0
 
 [node name="RightPanel" type="PanelContainer" parent="Board/HBoxContainer" unique_id=128104800]
 layout_mode = 2

@@ -86,27 +86,18 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(700, 88)
 layout_mode = 2
 size_flags_horizontal = 4
-scores = Array[int]([1, 0])
-playerScore = 1
-aiScore = 0
 
 [node name="Round2" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Rounds" unique_id=1023079879 instance=ExtResource("2_poyf0")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(700, 88)
 layout_mode = 2
 size_flags_horizontal = 4
-scores = Array[int]([10, 99])
-playerScore = 10
-aiScore = 99
 
 [node name="Round3" parent="MarginContainer/PanelContainer/CenterContainer/VBoxContainer/Rounds" unique_id=172523730 instance=ExtResource("2_poyf0")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(700, 88)
 layout_mode = 2
 size_flags_horizontal = 4
-scores = Array[int]([1, 0])
-playerScore = 1
-aiScore = 0
 
 [node name="BottomButtons" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=1319275132]
 layout_mode = 2
