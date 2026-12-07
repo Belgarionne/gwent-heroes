@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d4cty0sjulrn"]
 
-[ext_resource type="Texture2D" uid="uid://oroyi72n7wcp" path="res://art/cards/emp-storm.png" id="1_doyd0"]
+[ext_resource type="Texture2D" uid="uid://oroyi72n7wcp" path="res://art/cards/weather/emp-storm.png" id="1_doyd0"]
 [ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_0uoys"]
 
 [resource]

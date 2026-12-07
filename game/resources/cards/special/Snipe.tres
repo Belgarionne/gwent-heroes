@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dsd75gvi2lq65"]
+
+[ext_resource type="Texture2D" uid="uid://bbg42iepllfcy" path="res://art/cards/special/sniper.png" id="1_4wsus"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_sldhj"]
+
+[resource]
+script = ExtResource("2_sldhj")
+name = "Snipe"
+type = 2
+image = ExtResource("1_4wsus")
+row = -1
+effects = Array[int]([3])
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

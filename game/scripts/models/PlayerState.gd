@@ -64,7 +64,10 @@ func clearUnits() -> void:
 
 func drawCards(count: int = 1) -> void:
 	for i in min(count, drawPile.size()):
-		hand.append(drawPile.pop_back())
+		if hand.size() >= 15: # 15 cards max
+			discardPile.append(drawPile.pop_back())
+		else:
+			hand.append(drawPile.pop_back())
 
 func getTotalHandStrength() -> int:
 	var total: int = 0

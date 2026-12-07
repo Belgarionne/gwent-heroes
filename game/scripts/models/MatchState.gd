@@ -64,18 +64,24 @@ func passRound(state: PlayerState) -> bool:
 	state.passed = true
 	return true
 
-func playCard(state: PlayerState, cardIndex: int) -> bool:
+func playCard(state: PlayerState, cardIndex: int, twin: bool = false) -> bool:
 	var card: CardData = state.hand[cardIndex]
 	
 	if card.type == CardData.Type.UNIT:
 		state.addUnit(card, max(card.row, 0))
 	elif card.type == CardData.Type.WEATHER:
 		weather = card.duplicate()
+	elif card.type == CardData.Type.SPECIAL:
+		pass # No extra logic for special cards, just effects
 	else:
 		print("Playing an unhandled card: " + str(card.name))
 	
-	state.hand.pop_at(cardIndex)
-	state.discardPile.append(card)
+	resolveEffects(state, card, twin)
+	
+	# Don't remove the card twice
+	if twin == false:
+		state.hand.pop_at(state.hand.find(card)) # In case the hand changes
+		state.discardPile.append(card)
 	
 	recalculateUnitStrengths(player)
 	recalculateUnitStrengths(ai)
@@ -84,6 +90,56 @@ func playCard(state: PlayerState, cardIndex: int) -> bool:
 		state.passed = true
 	
 	return true
+
+func resolveEffects(state: PlayerState, card: CardData, twin: bool = false) -> void:
+	for effect in card.effects:
+		# Duplicates this card
+		if effect == CardData.EFFECT.TWIN:
+			# Don't infinitely repeat twin cards
+			if not twin:
+				playCard(state, state.hand.find(card), true)
+		
+		# Returns a random unit from the discard to your hand
+		elif effect == CardData.EFFECT.RESURRECT:
+			var unitsDiscarded: Array[CardData] = []
+			for discard in state.discardPile:
+				if discard.type == CardData.Type.UNIT:
+					unitsDiscarded.append(discard)
+			
+			if not unitsDiscarded.is_empty():
+				var discardedUnit: CardData = unitsDiscarded.pick_random()
+				state.discardPile.remove_at(state.discardPile.find(discardedUnit))
+				state.hand.append(discardedUnit)
+		
+		# Draws a card
+		elif effect == CardData.EFFECT.DRAW:
+			state.drawCards(1)
+		
+		# Destroys the highest strength unit in the opponents battlefield
+		elif effect == CardData.EFFECT.EXECUTE:
+			var foe: PlayerState = ai if state == player else player
+			
+			var strongestUnit = null
+			for row in 3:
+				for unit in foe.getRow(row):
+					if strongestUnit == null or unit.strength > strongestUnit.strength:
+						strongestUnit = unit
+			
+			if strongestUnit != null:
+				var rowIndex: int = strongestUnit.data.row
+				foe.getRow(rowIndex).remove_at(foe.getRow(rowIndex).find(strongestUnit))
+		
+		# Clears the row this card is played on both sides of the battlefield
+		elif effect == CardData.EFFECT.SNAP:
+			var foe: PlayerState = ai if state == player else player
+			var rowIndex: int = card.row
+			
+			foe.getRow(rowIndex).clear()
+			state.getRow(rowIndex).clear()
+			
+			# Only keep this unit if it is one
+			if card.type == CardData.Type.UNIT:
+				state.addUnit(card, max(card.row, 0))
 
 func advanceTurn() -> void:
 	if isRoundOver(): return

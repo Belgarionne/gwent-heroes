@@ -118,6 +118,21 @@ horizontal_alignment = 2
 vertical_alignment = 1
 clip_text = true
 
+[node name="EffectIcons" type="HBoxContainer" parent="Front" unique_id=225412544]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22900002
+anchor_top = 0.73
+anchor_right = 0.771
+anchor_bottom = 0.78700006
+offset_left = -0.045001984
+offset_top = 0.5
+offset_right = 0.04499817
+offset_bottom = -0.05001068
+theme_override_constants/separation = 8
+alignment = 1
+
 [node name="Back" type="Control" parent="." unique_id=950356405]
 unique_name_in_owner = true
 visible = false

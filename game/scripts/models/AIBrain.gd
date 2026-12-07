@@ -35,7 +35,7 @@ func evaluateState(state: MatchState, myIndex: int) -> float:
 	# Round ended, highest lead is guaranteed to win
 	if state.isRoundOver():
 		var won = state.getRoundWinner() == myIndex
-		return roundValue * (1.0 if won else 0.0) + handEcomomy
+		return roundValue * (1000.0 if won else 0.0) + handEcomomy
 	
 	var projected: float = lead
 	if me.passed and !foe.passed:

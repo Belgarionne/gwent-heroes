@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpu74abdtncpq"
-path="res://.godot/imported/earthquake.png-fa832e7a5ce30c8542b3d32146086600.ctex"
+uid="uid://oroyi72n7wcp"
+path="res://.godot/imported/emp-storm.png-56a66aea652f4a74428d8ef9ca729054.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/earthquake.png"
-dest_files=["res://.godot/imported/earthquake.png-fa832e7a5ce30c8542b3d32146086600.ctex"]
+source_file="res://art/cards/weather/emp-storm.png"
+dest_files=["res://.godot/imported/emp-storm.png-56a66aea652f4a74428d8ef9ca729054.ctex"]
 
 [params]
 

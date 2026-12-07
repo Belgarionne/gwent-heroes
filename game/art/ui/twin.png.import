@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oroyi72n7wcp"
-path="res://.godot/imported/emp-storm.png-210ed68a86c516899a39a10255d2407b.ctex"
+uid="uid://bbenyhhl3uo6"
+path="res://.godot/imported/twin.png-2a1a760a4cac3d04c9e3b1ebcdcd30e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/emp-storm.png"
-dest_files=["res://.godot/imported/emp-storm.png-210ed68a86c516899a39a10255d2407b.ctex"]
+source_file="res://art/ui/twin.png"
+dest_files=["res://.godot/imported/twin.png-2a1a760a4cac3d04c9e3b1ebcdcd30e8.ctex"]
 
 [params]
 

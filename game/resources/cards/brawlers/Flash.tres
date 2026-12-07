@@ -7,5 +7,6 @@
 script = ExtResource("2_ck44w")
 name = "Flash"
 image = ExtResource("1_37wfg")
-strength = 7
+strength = 5
+effects = Array[int]([4])
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

@@ -39,5 +39,5 @@ func refreshScores() -> void:
 		aiLbl.modulate = Color.GREEN
 		playerLbl.modulate = Color.RED
 	else:
-		playerLbl.modulate = Color.LIGHT_GRAY
-		aiLbl.modulate = Color.LIGHT_GRAY
+		playerLbl.modulate = Color.GREEN
+		aiLbl.modulate = Color.GREEN

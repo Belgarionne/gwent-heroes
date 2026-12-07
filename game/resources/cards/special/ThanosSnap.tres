@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bguuori8c545m"]
+
+[ext_resource type="Texture2D" uid="uid://5j3cmbdurx5t" path="res://art/cards/special/thanos.png" id="1_a6cba"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="1_l5tqn"]
+
+[resource]
+script = ExtResource("1_l5tqn")
+name = "Thanos Snap"
+type = 2
+image = ExtResource("1_a6cba")
+row = -1
+effects = Array[int]([4])
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

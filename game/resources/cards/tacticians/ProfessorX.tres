@@ -7,6 +7,7 @@
 script = ExtResource("2_c82w3")
 name = "Professor X"
 image = ExtResource("1_if0sb")
-strength = 6
+strength = 5
 row = 2
+effects = Array[int]([2])
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

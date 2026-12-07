@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://klyry8gbk1jq"
-path="res://.godot/imported/interference.png-4be8a4efd8050b353ffe2b2b22b73c47.ctex"
+uid="uid://dwnlny1h5bdxt"
+path="res://.godot/imported/execute.png-05bfb329d8e60b291754cadf2626d20f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/interference.png"
-dest_files=["res://.godot/imported/interference.png-4be8a4efd8050b353ffe2b2b22b73c47.ctex"]
+source_file="res://art/ui/execute.png"
+dest_files=["res://.godot/imported/execute.png-05bfb329d8e60b291754cadf2626d20f.ctex"]
 
 [params]
 

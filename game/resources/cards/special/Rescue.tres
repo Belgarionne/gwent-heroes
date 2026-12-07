@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://njcf6vunjgr1"]
+
+[ext_resource type="Texture2D" uid="uid://bos8qju38s64u" path="res://art/cards/special/rescue.jpg" id="1_favi1"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_lrqkj"]
+
+[resource]
+script = ExtResource("2_lrqkj")
+name = "Rescue"
+type = 2
+image = ExtResource("1_favi1")
+row = -1
+effects = Array[int]([1])
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"
