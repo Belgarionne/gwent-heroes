@@ -134,8 +134,13 @@ func resolveEffects(state: PlayerState, card: CardData, twin: bool = false) -> v
 			var foe: PlayerState = ai if state == player else player
 			var rowIndex: int = card.row
 			
-			foe.getRow(rowIndex).clear()
-			state.getRow(rowIndex).clear()
+			if rowIndex < 0:
+				for i in 3:
+					foe.getRow(i).clear()
+					state.getRow(i).clear()
+			else:
+				foe.getRow(rowIndex).clear()
+				state.getRow(rowIndex).clear()
 			
 			# Only keep this unit if it is one
 			if card.type == CardData.Type.UNIT:
