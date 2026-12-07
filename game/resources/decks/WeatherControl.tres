@@ -6,7 +6,6 @@
 [ext_resource type="Resource" uid="uid://d4cty0sjulrn" path="res://resources/cards/weather/EMPStorm.tres" id="3_xps1n"]
 [ext_resource type="Resource" uid="uid://65qr4l2y0sk4" path="res://resources/cards/weather/Interference.tres" id="4_jhq41"]
 [ext_resource type="Resource" uid="uid://dou1ne88y2twe" path="res://resources/cards/weather/ClearSkies.tres" id="5_hb653"]
-[ext_resource type="Resource" uid="uid://bx583nkgyrrb" path="res://resources/cards/brawlers/Robin.tres" id="6_feomk"]
 [ext_resource type="Resource" uid="uid://bguuori8c545m" path="res://resources/cards/special/ThanosSnap.tres" id="6_p1ow2"]
 [ext_resource type="Resource" uid="uid://yexw5d50weif" path="res://resources/cards/brawlers/AntMan.tres" id="7_wswph"]
 [ext_resource type="Resource" uid="uid://gjvsub0tqlya" path="res://resources/cards/marksmen/Hawkeye.tres" id="8_f1sr3"]
@@ -14,18 +13,19 @@
 [ext_resource type="Resource" uid="uid://br7a1oytrbh81" path="res://resources/cards/marksmen/BlackWidow.tres" id="10_p1ow2"]
 [ext_resource type="Resource" uid="uid://dsd75gvi2lq65" path="res://resources/cards/special/Snipe.tres" id="11_f1x37"]
 [ext_resource type="Resource" uid="uid://c02kbo08pgey7" path="res://resources/cards/marksmen/BlackCanary.tres" id="11_yebng"]
-[ext_resource type="Resource" uid="uid://bav435wyo2n8h" path="res://resources/cards/tacticians/Oracle.tres" id="12_f1x37"]
 [ext_resource type="Resource" uid="uid://dc7ijusdpm0u8" path="res://resources/cards/tacticians/Raven.tres" id="13_h6hmd"]
 [ext_resource type="Resource" uid="uid://3jqb6sdpqh4u" path="res://resources/cards/special/Knowledge.tres" id="13_liib6"]
-[ext_resource type="Resource" uid="uid://dio4u2lgfp3kx" path="res://resources/cards/brawlers/Wolverine.tres" id="14_liib6"]
 [ext_resource type="Resource" uid="uid://cekhhlioh1ag6" path="res://resources/cards/brawlers/Batman.tres" id="15_d7uaw"]
+[ext_resource type="Resource" uid="uid://or7kf2n6jcw4" path="res://resources/cards/marksmen/IronMan.tres" id="15_p1ow2"]
 [ext_resource type="Resource" uid="uid://bj7q5expo7j5c" path="res://resources/cards/brawlers/SpiderMan.tres" id="16_8rlkn"]
+[ext_resource type="Resource" uid="uid://cbnl5np0bela4" path="res://resources/cards/tacticians/ScarletWitch.tres" id="16_p1ow2"]
+[ext_resource type="Resource" uid="uid://xf41m828h0pu" path="res://resources/cards/brawlers/Hulk.tres" id="16_pcyst"]
 [ext_resource type="Resource" uid="uid://cmmtdvouvq71s" path="res://resources/cards/tacticians/Zatanna.tres" id="17_m72l6"]
 [ext_resource type="Resource" uid="uid://njcf6vunjgr1" path="res://resources/cards/special/Rescue.tres" id="18_d7uaw"]
-[ext_resource type="Resource" uid="uid://dlxafag4c3xea" path="res://resources/cards/tacticians/Storm.tres" id="18_euvnj"]
+[ext_resource type="Resource" uid="uid://cgc1j7spsbi1r" path="res://resources/cards/tacticians/DoctorStrange.tres" id="22_p1ow2"]
 
 [resource]
 script = ExtResource("2_2yx44")
 name = "Weather Control"
-cards = Array[ExtResource("1_nv0gu")]([ExtResource("2_re18b"), ExtResource("2_re18b"), ExtResource("3_xps1n"), ExtResource("3_xps1n"), ExtResource("4_jhq41"), ExtResource("4_jhq41"), ExtResource("5_hb653"), ExtResource("5_hb653"), ExtResource("6_p1ow2"), ExtResource("6_feomk"), ExtResource("7_wswph"), ExtResource("7_wswph"), ExtResource("8_f1sr3"), ExtResource("8_f1sr3"), ExtResource("9_pcyst"), ExtResource("11_f1x37"), ExtResource("10_p1ow2"), ExtResource("10_p1ow2"), ExtResource("13_liib6"), ExtResource("11_yebng"), ExtResource("6_p1ow2"), ExtResource("12_f1x37"), ExtResource("13_h6hmd"), ExtResource("13_h6hmd"), ExtResource("14_liib6"), ExtResource("18_d7uaw"), ExtResource("15_d7uaw"), ExtResource("16_8rlkn"), ExtResource("17_m72l6"), ExtResource("18_euvnj")])
+cards = Array[ExtResource("1_nv0gu")]([ExtResource("2_re18b"), ExtResource("2_re18b"), ExtResource("3_xps1n"), ExtResource("3_xps1n"), ExtResource("4_jhq41"), ExtResource("2_re18b"), ExtResource("5_hb653"), ExtResource("2_re18b"), ExtResource("6_p1ow2"), ExtResource("6_p1ow2"), ExtResource("7_wswph"), ExtResource("6_p1ow2"), ExtResource("8_f1sr3"), ExtResource("15_p1ow2"), ExtResource("9_pcyst"), ExtResource("11_f1x37"), ExtResource("10_p1ow2"), ExtResource("10_p1ow2"), ExtResource("13_liib6"), ExtResource("11_yebng"), ExtResource("6_p1ow2"), ExtResource("15_p1ow2"), ExtResource("13_h6hmd"), ExtResource("16_p1ow2"), ExtResource("16_pcyst"), ExtResource("18_d7uaw"), ExtResource("15_d7uaw"), ExtResource("16_8rlkn"), ExtResource("17_m72l6"), ExtResource("22_p1ow2")])
 metadata/_custom_type_script = "uid://5r3un1whtcml"
