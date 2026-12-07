@@ -11,18 +11,22 @@
 [ext_resource type="Resource" uid="uid://dceimp37diiu3" path="res://resources/cards/brawlers/CaptainAmerica.tres" id="11_k7oc8"]
 [ext_resource type="Resource" uid="uid://or7kf2n6jcw4" path="res://resources/cards/marksmen/IronMan.tres" id="12_86h01"]
 [ext_resource type="Resource" uid="uid://cgc1j7spsbi1r" path="res://resources/cards/tacticians/DoctorStrange.tres" id="13_h1tpo"]
+[ext_resource type="Resource" uid="uid://njcf6vunjgr1" path="res://resources/cards/special/Rescue.tres" id="13_uta6t"]
 [ext_resource type="Resource" uid="uid://cbnl5np0bela4" path="res://resources/cards/tacticians/ScarletWitch.tres" id="14_7dm0t"]
+[ext_resource type="Resource" uid="uid://3jqb6sdpqh4u" path="res://resources/cards/special/Knowledge.tres" id="15_uuqbn"]
 [ext_resource type="Resource" uid="uid://gjvsub0tqlya" path="res://resources/cards/marksmen/Hawkeye.tres" id="16_joajl"]
 [ext_resource type="Resource" uid="uid://yexw5d50weif" path="res://resources/cards/brawlers/AntMan.tres" id="17_mfbam"]
 [ext_resource type="Resource" uid="uid://dio4u2lgfp3kx" path="res://resources/cards/brawlers/Wolverine.tres" id="17_p7oqg"]
+[ext_resource type="Resource" uid="uid://dsd75gvi2lq65" path="res://resources/cards/special/Snipe.tres" id="17_ykl6y"]
 [ext_resource type="Resource" uid="uid://bj7q5expo7j5c" path="res://resources/cards/brawlers/SpiderMan.tres" id="18_3ls4t"]
 [ext_resource type="Resource" uid="uid://br7a1oytrbh81" path="res://resources/cards/marksmen/BlackWidow.tres" id="18_ta0pr"]
 [ext_resource type="Resource" uid="uid://dlxafag4c3xea" path="res://resources/cards/tacticians/Storm.tres" id="19_uta6t"]
+[ext_resource type="Resource" uid="uid://bguuori8c545m" path="res://resources/cards/special/ThanosSnap.tres" id="19_x3o77"]
 [ext_resource type="Resource" uid="uid://csx38r3orgsnq" path="res://resources/cards/marksmen/Cyclops.tres" id="20_d65cj"]
 [ext_resource type="Resource" uid="uid://y8lmj0xwr7af" path="res://resources/cards/tacticians/ProfessorX.tres" id="22_3qi7m"]
 
 [resource]
 script = ExtResource("2_24gbq")
 name = "Avengers"
-cards = Array[ExtResource("1_c6n1w")]([ExtResource("2_evx5l"), ExtResource("3_ykl6y"), ExtResource("2_uuqbn"), ExtResource("6_iu7j1"), ExtResource("11_k7oc8"), ExtResource("10_x2v27"), ExtResource("12_86h01"), ExtResource("9_rbk86"), ExtResource("14_7dm0t"), ExtResource("13_h1tpo"), ExtResource("17_p7oqg"), ExtResource("17_p7oqg"), ExtResource("17_p7oqg"), ExtResource("18_3ls4t"), ExtResource("18_3ls4t"), ExtResource("18_3ls4t"), ExtResource("20_d65cj"), ExtResource("20_d65cj"), ExtResource("20_d65cj"), ExtResource("22_3qi7m"), ExtResource("22_3qi7m"), ExtResource("22_3qi7m"), ExtResource("16_joajl"), ExtResource("16_joajl"), ExtResource("17_mfbam"), ExtResource("17_mfbam"), ExtResource("18_ta0pr"), ExtResource("18_ta0pr"), ExtResource("19_uta6t"), ExtResource("19_uta6t")])
+cards = Array[ExtResource("1_c6n1w")]([ExtResource("2_evx5l"), ExtResource("3_ykl6y"), ExtResource("2_uuqbn"), ExtResource("6_iu7j1"), ExtResource("11_k7oc8"), ExtResource("10_x2v27"), ExtResource("12_86h01"), ExtResource("9_rbk86"), ExtResource("14_7dm0t"), ExtResource("13_h1tpo"), ExtResource("17_p7oqg"), ExtResource("17_p7oqg"), ExtResource("13_uta6t"), ExtResource("18_3ls4t"), ExtResource("18_3ls4t"), ExtResource("15_uuqbn"), ExtResource("20_d65cj"), ExtResource("20_d65cj"), ExtResource("17_ykl6y"), ExtResource("22_3qi7m"), ExtResource("22_3qi7m"), ExtResource("19_x3o77"), ExtResource("16_joajl"), ExtResource("16_joajl"), ExtResource("17_mfbam"), ExtResource("17_mfbam"), ExtResource("18_ta0pr"), ExtResource("18_ta0pr"), ExtResource("19_uta6t"), ExtResource("19_uta6t")])
 metadata/_custom_type_script = "uid://5r3un1whtcml"

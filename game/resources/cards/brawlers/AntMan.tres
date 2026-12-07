@@ -7,5 +7,6 @@
 script = ExtResource("2_hvpa2")
 name = "Ant Man"
 image = ExtResource("1_n5pdc")
-strength = 3
+strength = 2
+effects = Array[int]([0])
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

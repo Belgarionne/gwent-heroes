@@ -29,12 +29,15 @@ signal clicked()
 
 @onready var frontRoot: Control = %Front
 @onready var backRoot: Control = %Back
+@onready var effectBox: HBoxContainer = %EffectIcons
 
 var nameFontRatio: float;
 var strFontRatio: float;
 var typeFontRatio: float;
 
 var initialHeight: float = 150.0;
+
+var effectIconView: PackedScene = preload("res://scenes/views/EffectIconView.tscn")
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -104,6 +107,16 @@ func refresh() -> void:
 	elif (card.type == CardData.Type.WEATHER):
 		strLbl.visible = false
 		typeLbl.text = "Weather"
+	elif (card.type == CardData.Type.SPECIAL):
+		strLbl.visible = false
+		typeLbl.text = "Special"
 	else:
 		strLbl.visible = false
 		typeLbl.text = "UNDEFINED"
+	
+	for child in effectBox.get_children(): child.queue_free()
+	
+	for effect in card.effects:
+		var node: EffectIconView = effectIconView.instantiate()
+		node.effect = effect
+		effectBox.add_child(node)

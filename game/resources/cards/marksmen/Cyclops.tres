@@ -7,6 +7,7 @@
 script = ExtResource("2_c2isg")
 name = "Cyclops"
 image = ExtResource("1_tyuyl")
-strength = 6
+strength = 5
 row = 1
+effects = Array[int]([4])
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

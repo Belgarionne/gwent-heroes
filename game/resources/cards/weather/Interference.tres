@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://65qr4l2y0sk4"]
 
-[ext_resource type="Texture2D" uid="uid://klyry8gbk1jq" path="res://art/cards/interference.png" id="1_mohoh"]
+[ext_resource type="Texture2D" uid="uid://klyry8gbk1jq" path="res://art/cards/weather/interference.png" id="1_mohoh"]
 [ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_8hhoo"]
 
 [resource]

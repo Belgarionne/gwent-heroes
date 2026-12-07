@@ -9,4 +9,5 @@ name = "Oracle"
 image = ExtResource("1_00auw")
 strength = 3
 row = 2
+effects = Array[int]([2])
 metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

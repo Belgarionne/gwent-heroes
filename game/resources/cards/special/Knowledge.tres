@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://3jqb6sdpqh4u"]
+
+[ext_resource type="Texture2D" uid="uid://dgfpo60501nff" path="res://art/cards/special/library.jpg" id="1_0djdp"]
+[ext_resource type="Script" uid="uid://bu4qdcvdojdg0" path="res://scripts/models/CardData.gd" id="2_8waau"]
+
+[resource]
+script = ExtResource("2_8waau")
+name = "Knowledge"
+type = 2
+image = ExtResource("1_0djdp")
+row = -1
+effects = Array[int]([2])
+metadata/_custom_type_script = "uid://bu4qdcvdojdg0"

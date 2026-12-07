@@ -14,15 +14,19 @@
 [ext_resource type="Resource" uid="uid://ymlg8cbhfs7e" path="res://resources/cards/tacticians/Manhunter.tres" id="11_32roe"]
 [ext_resource type="Resource" uid="uid://cekhhlioh1ag6" path="res://resources/cards/brawlers/Batman.tres" id="12_f5dud"]
 [ext_resource type="Resource" uid="uid://6olfnqt8dso3" path="res://resources/cards/marksmen/GreenLantern.tres" id="13_32roe"]
+[ext_resource type="Resource" uid="uid://njcf6vunjgr1" path="res://resources/cards/special/Rescue.tres" id="13_pqo0j"]
 [ext_resource type="Resource" uid="uid://cpwdsavq6njmt" path="res://resources/cards/marksmen/Cyborg.tres" id="14_q0067"]
 [ext_resource type="Resource" uid="uid://c02kbo08pgey7" path="res://resources/cards/marksmen/BlackCanary.tres" id="15_bgnrp"]
+[ext_resource type="Resource" uid="uid://3jqb6sdpqh4u" path="res://resources/cards/special/Knowledge.tres" id="15_jguse"]
 [ext_resource type="Resource" uid="uid://b5tbulhh2gomg" path="res://resources/cards/marksmen/GreenArrow.tres" id="16_pqo0j"]
 [ext_resource type="Resource" uid="uid://bav435wyo2n8h" path="res://resources/cards/tacticians/Oracle.tres" id="17_jguse"]
+[ext_resource type="Resource" uid="uid://dsd75gvi2lq65" path="res://resources/cards/special/Snipe.tres" id="17_k0ery"]
 [ext_resource type="Resource" uid="uid://dc7ijusdpm0u8" path="res://resources/cards/tacticians/Raven.tres" id="18_k0ery"]
+[ext_resource type="Resource" uid="uid://bguuori8c545m" path="res://resources/cards/special/ThanosSnap.tres" id="19_311bm"]
 [ext_resource type="Resource" uid="uid://bx583nkgyrrb" path="res://resources/cards/brawlers/Robin.tres" id="19_fplo6"]
 
 [resource]
 script = ExtResource("2_387r3")
 name = "Justice League"
-cards = Array[ExtResource("1_umbka")]([ExtResource("2_imcgf"), ExtResource("3_mcw7h"), ExtResource("4_o2wwc"), ExtResource("5_li8kb"), ExtResource("6_bmjf6"), ExtResource("7_7j60f"), ExtResource("8_cl4py"), ExtResource("9_c3p73"), ExtResource("10_f5dud"), ExtResource("11_32roe"), ExtResource("12_f5dud"), ExtResource("12_f5dud"), ExtResource("12_f5dud"), ExtResource("13_32roe"), ExtResource("13_32roe"), ExtResource("13_32roe"), ExtResource("14_q0067"), ExtResource("14_q0067"), ExtResource("14_q0067"), ExtResource("15_bgnrp"), ExtResource("15_bgnrp"), ExtResource("15_bgnrp"), ExtResource("16_pqo0j"), ExtResource("16_pqo0j"), ExtResource("17_jguse"), ExtResource("17_jguse"), ExtResource("18_k0ery"), ExtResource("18_k0ery"), ExtResource("19_fplo6"), ExtResource("19_fplo6")])
+cards = Array[ExtResource("1_umbka")]([ExtResource("2_imcgf"), ExtResource("3_mcw7h"), ExtResource("4_o2wwc"), ExtResource("5_li8kb"), ExtResource("6_bmjf6"), ExtResource("7_7j60f"), ExtResource("8_cl4py"), ExtResource("9_c3p73"), ExtResource("10_f5dud"), ExtResource("11_32roe"), ExtResource("12_f5dud"), ExtResource("12_f5dud"), ExtResource("13_pqo0j"), ExtResource("13_32roe"), ExtResource("13_32roe"), ExtResource("15_jguse"), ExtResource("14_q0067"), ExtResource("14_q0067"), ExtResource("17_k0ery"), ExtResource("15_bgnrp"), ExtResource("15_bgnrp"), ExtResource("19_311bm"), ExtResource("16_pqo0j"), ExtResource("16_pqo0j"), ExtResource("17_jguse"), ExtResource("17_jguse"), ExtResource("18_k0ery"), ExtResource("18_k0ery"), ExtResource("19_fplo6"), ExtResource("19_fplo6")])
 metadata/_custom_type_script = "uid://5r3un1whtcml"

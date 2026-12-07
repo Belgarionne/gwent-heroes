@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwpoqnssnexth"
-path="res://.godot/imported/clear-skies.png-39d3704b1c551fb3643352b2f76ebdd8.ctex"
+uid="uid://dognua55tv63h"
+path="res://.godot/imported/resurrect.png-b69bfccc466bd40e89ecb12709699085.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/clear-skies.png"
-dest_files=["res://.godot/imported/clear-skies.png-39d3704b1c551fb3643352b2f76ebdd8.ctex"]
+source_file="res://art/ui/resurrect.png"
+dest_files=["res://.godot/imported/resurrect.png-b69bfccc466bd40e89ecb12709699085.ctex"]
 
 [params]
 

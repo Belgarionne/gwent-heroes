@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c2q8cyyjvexs6"]
+
+[ext_resource type="Texture2D" uid="uid://cmh564nywt68o" path="res://art/ui/circle.png" id="1_wq07j"]
+[ext_resource type="Script" uid="uid://cj0v8or8l32c6" path="res://scripts/views/EffectIconView.gd" id="1_yvys0"]
+[ext_resource type="Texture2D" uid="uid://bbenyhhl3uo6" path="res://art/ui/twin.png" id="2_dvyiw"]
+[ext_resource type="Texture2D" uid="uid://dognua55tv63h" path="res://art/ui/resurrect.png" id="3_lfjgx"]
+[ext_resource type="Texture2D" uid="uid://b74iwp3b4cb1o" path="res://art/ui/draw.png" id="4_lfjgx"]
+[ext_resource type="Texture2D" uid="uid://dwnlny1h5bdxt" path="res://art/ui/execute.png" id="5_elqjh"]
+[ext_resource type="Texture2D" uid="uid://cjotasfkxgblb" path="res://art/ui/snap.png" id="6_qfxsg"]
+
+[node name="EffectIconView" type="AspectRatioContainer" unique_id=637881208]
+offset_right = 16.0
+offset_bottom = 16.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_yvys0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=383822549]
+self_modulate = Color(0.8039216, 0.6862745, 0.39215687, 1)
+layout_mode = 2
+texture = ExtResource("1_wq07j")
+expand_mode = 1
+
+[node name="TwinIcon" type="TextureRect" parent="Background" unique_id=1178361098]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "When played, a second copy of this card is also played."
+texture = ExtResource("2_dvyiw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResurrectIcon" type="TextureRect" parent="Background" unique_id=628322413]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_right = 0.20000076
+offset_bottom = 0.20000076
+tooltip_text = "When played, a random unit from your discard pile is returned to your hand."
+texture = ExtResource("3_lfjgx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DrawIcon" type="TextureRect" parent="Background" unique_id=506351125]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_right = 0.20000076
+offset_bottom = 0.20000076
+tooltip_text = "When played, you draw 1 card."
+texture = ExtResource("4_lfjgx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExecuteIcon" type="TextureRect" parent="Background" unique_id=1478994141]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_bottom = 0.20000076
+tooltip_text = "When played, the highest strength unit in the opponents battlefield is destroyed."
+texture = ExtResource("5_elqjh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SnapIcon" type="TextureRect" parent="Background" unique_id=922932978]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+tooltip_text = "When played, all units on the effected row on BOTH sides of the battfield are destroyed."
+texture = ExtResource("6_qfxsg")
+expand_mode = 1
+stretch_mode = 5
