@@ -13,6 +13,8 @@ extends Control
 @onready var selectedCard: CardView = %SelectedCard
 @onready var weatherCard: CardView = %Weather
 
+@onready var selectedCardLabel: Label=%SelectedCardLabel
+@onready var weatherLabel: Label=%WeatherLabel
 @onready var passButton: Button = %PassButton
 
 var aiRows: Array[BattleRowView]
@@ -80,6 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func selectUnit(unit: UnitState) -> void:
 	deselectCard(0)
 	selectedCard.card = unit.data
+	fillDescription()
 
 func selectCard(playerIndex: int, cardIndex: int) -> void:
 	if playerIndex == 0 and state.turn == 0:
@@ -87,6 +90,7 @@ func selectCard(playerIndex: int, cardIndex: int) -> void:
 		
 		if playerHand.selectedIndex >= 0:
 			selectedCard.card = state.player.hand[cardIndex] if cardIndex >= 0 else null
+			fillDescription()
 		
 		var row: int = state.player.hand[cardIndex].row if cardIndex >= 0 and state.player.hand[cardIndex].type == CardData.Type.UNIT else -1
 		setRowHighlight(row)
@@ -170,12 +174,13 @@ func processAITurn(playerIndex: int = 1) -> void:
 func setRowHighlight(index: int) -> void:
 	for row in playerRows:
 		row.highlighted = false
-	
+	fillDescription()
 	if index >= 0:
 		playerRows[index].highlighted = true
 
 func refreshViews() -> void:
 	weatherCard.card = state.weather
+	fillDescription()
 	
 	# Player
 	playerHand.cards = state.player.hand
@@ -205,3 +210,51 @@ func refreshViews() -> void:
 	
 	# Show the changes
 	await get_tree().process_frame
+
+func fillDescription() ->void:
+	var description:String = "Weather"
+	if weatherCard.card!=null:
+		if weatherCard.card.row==-1:
+			description="No weather effects"
+		else:
+			match weatherCard.card.row:
+				CardData.Row.FRONT:
+					description="Front "
+				CardData.Row.MIDDLE:
+					description="Middle "
+				CardData.Row.BACK:
+					description="Back "
+			description+="row card strength becomes 1"
+	weatherLabel.text=description
+	
+	description=""
+	if selectedCard.card!=null:
+		if selectedCard.card.type==CardData.Type.WEATHER:
+			if selectedCard.card.row==-1:
+				description="Clears all weather"
+			else:
+				match selectedCard.card.row:
+					CardData.Row.FRONT:
+						description="Front "
+					CardData.Row.MIDDLE:
+						description="Middle "
+					CardData.Row.BACK:
+						description="Back "
+				description+="Row Card strength becomes 1"
+		
+		for effect in selectedCard.card.effects:
+			# Duplicates this card
+			if effect == CardData.EFFECT.TWIN:
+				description+="Ability: Duplicate\n"
+			if effect == CardData.EFFECT.RESURRECT:
+				description+="Ability: Draw from the discard\n"
+			if effect == CardData.EFFECT.DRAW:
+				description+="Ability: Draw a card\n"
+			if effect==CardData.EFFECT.EXECUTE:
+				description+="Ability: Destroy the strongest enemy\n"
+			if effect==CardData.EFFECT.SNAP:
+				description+="Ability: Clear row\n"
+	if description=="":
+		description="Selected Card"
+	selectedCardLabel.text=description
+	return

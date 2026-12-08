@@ -121,11 +121,13 @@ card = SubResource("Resource_qvw6d")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1038512062]
+[node name="WeatherLabel" type="Label" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1038512062]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Weather"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="MiddleSpacer2" type="Control" parent="Board/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1051927999]
 layout_mode = 2
@@ -270,12 +272,14 @@ card = null
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1022911296]
+[node name="SelectedCardLabel" type="Label" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1022911296]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
 theme_override_font_sizes/font_size = 32
 text = "Selected Card"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="MiddleSpacer2" type="Control" parent="Board/HBoxContainer/RightPanel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1965138646]
 layout_mode = 2
