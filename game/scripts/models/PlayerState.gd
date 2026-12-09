@@ -50,17 +50,29 @@ func getRow(index: int) -> Array[UnitState]:
 func isOut() -> bool:
 	return passed
 
-func addUnit(data: CardData, row: int) -> void:
+func addUnit(data: CardData, row: int, twin: bool = false) -> UnitState:
 	if data.type != CardData.Type.UNIT:
 		printerr("Cannot add a unit with data from a card that isn't a unit!")
 		return
 	
 	var unit: UnitState = UnitState.new(data)
+	unit.isTwin = twin
 	getRow(row).append(unit)
+	return unit
+
+func destroyUnit(rowIndex: int, unitIndex: int) -> void:
+	var unit: UnitState = getRow(rowIndex).pop_at(unitIndex)
+	if !unit.isTwin:
+		discardPile.append(unit.data)
+
+func clearRow(rowIndex: int) -> void:
+	for i in getRow(rowIndex).size():
+		# Destroy the first unit on the list each cycle
+		destroyUnit(rowIndex, 0)
 
 func clearUnits() -> void:
-	for i in 3:
-		getRow(i).clear()
+	for row in 3:
+		clearRow(row)
 
 func drawCards(count: int = 1) -> void:
 	for i in min(count, drawPile.size()):
