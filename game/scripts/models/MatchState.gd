@@ -67,8 +67,10 @@ func passRound(state: PlayerState) -> bool:
 func playCard(state: PlayerState, cardIndex: int, twin: bool = false) -> bool:
 	var card: CardData = state.hand[cardIndex]
 	
+	resolveEffects(state, card, twin)
+	
 	if card.type == CardData.Type.UNIT:
-		state.addUnit(card, max(card.row, 0))
+		state.addUnit(card, max(card.row, 0), twin)
 	elif card.type == CardData.Type.WEATHER:
 		weather = card.duplicate()
 	elif card.type == CardData.Type.SPECIAL:
@@ -76,12 +78,13 @@ func playCard(state: PlayerState, cardIndex: int, twin: bool = false) -> bool:
 	else:
 		print("Playing an unhandled card: " + str(card.name))
 	
-	resolveEffects(state, card, twin)
-	
 	# Don't remove the card twice
 	if twin == false:
 		state.hand.pop_at(state.hand.find(card)) # In case the hand changes
-		state.discardPile.append(card)
+		
+		# Units only go to the discard when they are destroyed
+		if card.type != CardData.Type.UNIT:
+			state.discardPile.append(card)
 	
 	recalculateUnitStrengths(player)
 	recalculateUnitStrengths(ai)
@@ -127,7 +130,7 @@ func resolveEffects(state: PlayerState, card: CardData, twin: bool = false) -> v
 			
 			if strongestUnit != null:
 				var rowIndex: int = strongestUnit.data.row
-				foe.getRow(rowIndex).remove_at(foe.getRow(rowIndex).find(strongestUnit))
+				foe.destroyUnit(rowIndex, foe.getRow(rowIndex).find(strongestUnit))
 		
 		# Clears the row this card is played on both sides of the battlefield
 		elif effect == CardData.EFFECT.SNAP:
@@ -135,16 +138,11 @@ func resolveEffects(state: PlayerState, card: CardData, twin: bool = false) -> v
 			var rowIndex: int = card.row
 			
 			if rowIndex < 0:
-				for i in 3:
-					foe.getRow(i).clear()
-					state.getRow(i).clear()
+				foe.clearUnits()
+				state.clearUnits()
 			else:
-				foe.getRow(rowIndex).clear()
-				state.getRow(rowIndex).clear()
-			
-			# Only keep this unit if it is one
-			if card.type == CardData.Type.UNIT:
-				state.addUnit(card, max(card.row, 0))
+				foe.clearRow(rowIndex)
+				state.clearRow(rowIndex)
 
 func advanceTurn() -> void:
 	if isRoundOver(): return
@@ -161,9 +159,8 @@ func getRoundWinner() -> int:
 	else: return -1 # Draw (both players win)
 
 func reset() -> void:
-	for row in 3:
-		player.getRow(row).clear()
-		ai.getRow(row).clear()
+	player.clearUnits()
+	ai.clearUnits()
 	
 	weather = null
 	
