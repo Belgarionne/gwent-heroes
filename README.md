@@ -1,7 +1,7 @@
 # Gwent Heroes
 ![Godot](https://img.shields.io/badge/Engine-Godot-478CBF?logo=godot-engine&logoColor=white)
 ![Git](https://img.shields.io/badge/Version%20Control-Git-F05032?logo=git&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Status](https://img.shields.io/badge/Status-Finished-Green)
 [![Latest Release](https://img.shields.io/github/v/release/Belgarionne/gwent-heroes?label=Latest%20Release)](https://github.com/Belgarionne/gwent-heroes/releases)
 
 A fan-made card game inspired by Gwent from Witcher 3 with a super hero theme.
